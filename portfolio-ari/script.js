@@ -4,7 +4,7 @@
 
   const VALID_TABS = ["experience", "capabilities", "credentials", "contact"];
   const VALID_EXP = ["pln", "telkom", "diskominfo", "all"];
-  const ROLES = ["HR Generalist", "Talent Acquisition", "HRIS & E-Filing", "People Analytics", "Customer Experience"];
+  const ROLES = ["HR Generalist"];
 
   const root = document.documentElement;
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -127,7 +127,7 @@
   }
 
   if (rotator) {
-    rotator.title = "Click to cycle specialization";
+    rotator.title = "HR Generalist";
     rotator.addEventListener("click", cycleRole);
     rotator.addEventListener("pointerenter", () => { rolePaused = true; });
     rotator.addEventListener("pointerleave", () => { rolePaused = false; });
