@@ -3,95 +3,100 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#010722">
   <title>Muhamad Ari Ramadhan — HR Operations &amp; Recruitment Portfolio</title>
   <meta name="description" content="Portfolio of Muhamad Ari Ramadhan — Public Administration graduate specializing in end-to-end HR Operations, Recruitment, Document Control, and Customer Experience Management.">
   <meta property="og:title" content="Muhamad Ari Ramadhan — HR Operations &amp; Recruitment Portfolio">
   <meta property="og:description" content="End-to-end HR Operations, HRIS &amp; E-Filing Digitization (<2% discrepancy, -40% retrieval time, 98% SLA) and Customer Experience Management.">
   <meta property="og:type" content="website">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2309090b'/%3E%3Crect x='23' y='5' width='4' height='4' rx='1' fill='%232563eb'/%3E%3Ctext x='15' y='21' font-family='sans-serif' font-size='13' font-weight='700' text-anchor='middle' fill='%23ffffff'%3EAR%3C/text%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23020B33'/%3E%3Crect x='23' y='5' width='4' height='4' rx='2' fill='%2338BDF8'/%3E%3Ctext x='15' y='21' font-family='sans-serif' font-size='13' font-weight='700' text-anchor='middle' fill='%23F8FAFC'%3EAR%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
   <script>
     try {
       document.documentElement.dataset.theme =
-        localStorage.getItem("portfolio-theme") ||
-        (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-    } catch {}
+        localStorage.getItem("portfolio-theme") || "dark";
+    } catch {
+      document.documentElement.dataset.theme = "dark";
+    }
   </script>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="ambient-grid-mask"><div class="ambient-grid"></div></div>
+    <div class="ambient-particles"></div>
+    <div class="ambient-beam ambient-beam-1"></div>
+    <div class="ambient-beam ambient-beam-2"></div>
+    <div class="ambient-orb ambient-orb-1"></div>
+    <div class="ambient-orb ambient-orb-2"></div>
+    <div class="ambient-orb ambient-orb-3"></div>
+  </div>
+
   <header class="site-header" id="top">
     <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
-    <div class="container header-inner">
-      <div class="header-dropdown" id="header-dropdown">
-        <button type="button" class="dropdown-trigger" id="dropdown-trigger" aria-expanded="false" aria-haspopup="menu" aria-controls="header-dropdown-menu">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="14" y2="17"/>
-          </svg>
-          <span>Sections</span>
-          <svg class="dropdown-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <polyline points="6 9 12 15 18 9"/>
-          </svg>
-        </button>
+    <div class="container">
+      <div class="header-glass">
+        <a class="brand-mark" href="#top" aria-label="ariiimochammad — Back to top">
+          <span>ariiimochammad</span>
+        </a>
 
-        <div class="dropdown-menu" id="header-dropdown-menu" role="menu" aria-labelledby="dropdown-trigger" hidden>
-          <button type="button" class="dropdown-item is-active" role="menuitem" data-tab-jump="experience">
-            <span class="dropdown-item-main"><strong>Experience</strong><small>3 Roles + Organization</small></span>
-            <span class="dropdown-dot" aria-hidden="true"></span>
+        <nav class="header-nav" aria-label="Primary navigation">
+          <a class="nav-link" href="#experience" data-nav-link="experience">Experience</a>
+          <a class="nav-link" href="#capabilities" data-nav-link="capabilities">Capabilities</a>
+          <a class="nav-link" href="#credentials" data-nav-link="credentials">Credentials</a>
+          <a class="nav-link" href="#contact" data-nav-link="contact">Contact</a>
+        </nav>
+
+        <div class="header-actions">
+          <a class="nav-cta" data-magnetic href="assets/cv/Muhamad%20Ari%20Ramadhan_CV.pdf" target="_blank" rel="noopener noreferrer">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>
+            </svg>
+            <span>View CV</span>
+          </a>
+
+          <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch color theme" aria-pressed="true" title="Toggle light/dark mode">
+            <svg class="theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+            </svg>
+            <svg class="theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+            </svg>
+            <span class="sr-only theme-label">Light</span>
           </button>
-          <button type="button" class="dropdown-item" role="menuitem" data-tab-jump="capabilities">
-            <span class="dropdown-item-main"><strong>Capabilities</strong><small>Education &amp; Stack</small></span>
-            <span class="dropdown-dot" aria-hidden="true"></span>
-          </button>
-          <button type="button" class="dropdown-item" role="menuitem" data-tab-jump="credentials">
-            <span class="dropdown-item-main"><strong>Credentials</strong><small>3 Verified Certs</small></span>
-            <span class="dropdown-dot" aria-hidden="true"></span>
-          </button>
-          <button type="button" class="dropdown-item" role="menuitem" data-tab-jump="contact">
-            <span class="dropdown-item-main"><strong>Contact</strong><small>Direct Channels</small></span>
-            <span class="dropdown-dot" aria-hidden="true"></span>
+
+          <button class="mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="14" y2="17"/>
+            </svg>
           </button>
         </div>
       </div>
 
-      <div class="header-actions">
-        <a class="nav-cta" data-magnetic href="assets/cv/Muhamad%20Ari%20Ramadhan_CV.pdf" download="Muhamad Ari Ramadhan_CV.pdf">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
-          </svg>
-          <span>Download CV</span>
-        </a>
-
-        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle dark mode" aria-pressed="false">
-          <svg class="theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="4"/>
-            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
-          </svg>
-          <svg class="theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
-          </svg>
-          <span class="theme-label">Dark</span>
-        </button>
-      </div>
+      <nav class="mobile-nav-drawer" id="mobile-nav-drawer" aria-label="Mobile navigation" hidden>
+        <a class="mobile-nav-link" href="#experience" data-nav-link="experience"><span>01</span><strong>Experience</strong><small>4 Roles</small></a>
+        <a class="mobile-nav-link" href="#capabilities" data-nav-link="capabilities"><span>02</span><strong>Capabilities</strong><small>Education &amp; Stack</small></a>
+        <a class="mobile-nav-link" href="#credentials" data-nav-link="credentials"><span>03</span><strong>Credentials</strong><small>3 Verified Certs</small></a>
+        <a class="mobile-nav-link" href="#contact" data-nav-link="contact"><span>04</span><strong>Contact</strong><small>Direct Channels</small></a>
+      </nav>
     </div>
   </header>
 
   <main id="main">
     <section class="hero section" id="about">
-      <div class="hero-grid-bg" aria-hidden="true"></div>
       <div class="hero-spotlight" aria-hidden="true"></div>
       <div class="container">
         <div class="hero-grid">
-          <div>
+          <div class="hero-copy">
             <div class="eyebrow hero-stagger">
               <span class="status-dot" aria-hidden="true"></span>
-              <span>Central Jakarta, Indonesia</span>
-              <span class="eyebrow-sep" aria-hidden="true">/</span>
+              <span>Central Jakarta</span>
+              <span class="eyebrow-sep" aria-hidden="true">·</span>
               <span class="eyebrow-highlight">Available for HR &amp; Recruitment</span>
             </div>
 
@@ -103,9 +108,7 @@
             <p class="hero-subtitle hero-stagger" style="--stagger: 2">
               <span>Public Administration Graduate</span>
               <span class="subtitle-dot" aria-hidden="true">·</span>
-              <span class="role-rotator" id="role-rotator" aria-live="off">
-                <span class="role-rotator-item">HR Generalist</span>
-              </span>
+              <span class="role-badge">HR Generalist</span>
             </p>
 
             <p class="hero-bio hero-stagger" style="--stagger: 3">
@@ -113,67 +116,66 @@
             </p>
 
             <div class="hero-actions hero-stagger" style="--stagger: 4">
-              <a class="btn btn-primary" data-magnetic href="https://wa.me/6285178220802" target="_blank" rel="noopener noreferrer">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+              <a class="btn btn-primary btn-icon" data-magnetic href="https://wa.me/6285178220802" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"/>
+                  <path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/>
                 </svg>
-                <span>WhatsApp</span>
               </a>
 
-              <button class="btn btn-secondary" data-magnetic type="button" data-copy="ariiimochammad@gmail.com" data-label="Email">
-                <svg class="copy-icon-default" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+              <button class="btn btn-secondary btn-icon" data-magnetic type="button" data-copy="ariiimochammad@gmail.com" data-label="Email" aria-label="Copy Email" title="Copy Email (ariiimochammad@gmail.com)">
+                <svg class="copy-icon-default" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
                 </svg>
-                <svg class="copy-icon-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <svg class="copy-icon-check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <polyline points="20 6 9 17 4 12"/>
                 </svg>
-                <span class="copy-btn-label">Copy Email</span>
+                <span class="sr-only copy-btn-label">Copy Email</span>
               </button>
 
-              <a class="btn btn-secondary" data-magnetic href="https://www.linkedin.com/in/ariiimochammad" target="_blank" rel="noopener noreferrer">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <a class="btn btn-secondary btn-icon" data-magnetic href="https://www.linkedin.com/in/ariiimochammad" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/>
                 </svg>
-                <span>LinkedIn</span>
               </a>
 
-              <a class="btn btn-ghost" href="assets/cv/Muhamad%20Ari%20Ramadhan_CV.pdf" download="Muhamad Ari Ramadhan_CV.pdf">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 18 15 15"/>
+              <a class="btn btn-secondary btn-icon" data-magnetic href="assets/cv/Muhamad%20Ari%20Ramadhan_CV.pdf" target="_blank" rel="noopener noreferrer" aria-label="View CV" title="View CV">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
                 </svg>
-                <span>Resume PDF</span>
               </a>
             </div>
           </div>
 
           <aside class="hero-portrait-wrap hero-stagger" style="--stagger: 2">
-            <figure class="hero-portrait" data-tilt>
+            <figure class="hero-portrait glass-card spotlight-card" data-tilt>
               <div class="portrait-frame">
                 <div class="portrait-sheen" aria-hidden="true"></div>
-                <span class="frame-corner frame-tl" aria-hidden="true"></span>
-                <span class="frame-corner frame-br" aria-hidden="true"></span>
                 <img src="assets/img/ari-portrait.png" alt="Portrait of Muhamad Ari Ramadhan" width="615" height="825">
+                <div class="portrait-floating-pill">
+                  <span>B.A.P · GPA 3.60</span>
+                </div>
               </div>
               <figcaption class="portrait-meta">
                 <div class="portrait-meta-row"><span class="meta-label">FOCUS</span><span class="meta-val">HRIS · Recruitment · CX</span></div>
-                <div class="portrait-meta-row"><span class="meta-label">DEGREE</span><span class="meta-val">B.A.P · GPA 3.60</span></div>
+                <div class="portrait-meta-row"><span class="meta-label">BASE</span><span class="meta-val">Central Jakarta, ID</span></div>
               </figcaption>
             </figure>
           </aside>
         </div>
 
-        <div class="kpi-bento" aria-label="Key performance highlights">
-          <article class="kpi-card kpi-card-featured reveal-item spotlight-card" data-kpi-jump="pln" tabindex="0" role="button" aria-label="Accuracy: under 2% administrative data discrepancy. Click to inspect PT PLN role">
-            <div class="kpi-top"><span class="kpi-index">ACCURACY</span><span class="kpi-badge-blue">HRIS</span></div>
+        <div class="kpi-grid" aria-label="Key performance highlights">
+          <article class="kpi-card glass-card reveal-item spotlight-card" data-kpi-jump="pln" tabindex="0" role="button" aria-label="Accuracy: under 2% administrative data discrepancy. Click to inspect PT PLN role">
+            <div class="kpi-top"><span class="kpi-index">ACCURACY</span><span class="kpi-badge">HRIS</span></div>
             <div class="kpi-value" data-count-prefix="< " data-count-target="2" data-count-suffix="%">&lt; 2%</div>
             <p class="kpi-label">Administrative Data Discrepancy</p>
             <p class="kpi-meta">Periodic HRIS &amp; spreadsheet audit reporting</p>
-            <div class="kpi-meter" aria-hidden="true"><span style="--meter: 98%"></span></div>
+            <div class="kpi-meter" aria-hidden="true"><span style="--meter: 96%"></span></div>
             <span class="kpi-jump-hint" aria-hidden="true">Inspect PLN proof →</span>
           </article>
 
-          <article class="kpi-card reveal-item spotlight-card" style="--reveal-delay: 70ms" data-kpi-jump="pln" tabindex="0" role="button" aria-label="Efficiency: up to 40% reduction in HR operational time. Click to inspect PT PLN role">
-            <div class="kpi-top"><span class="kpi-index">EFFICIENCY</span><span class="kpi-arrow" aria-hidden="true">↓</span></div>
+          <article class="kpi-card glass-card reveal-item spotlight-card" style="--reveal-delay: 70ms" data-kpi-jump="pln" tabindex="0" role="button" aria-label="Efficiency: up to 40% reduction in HR operational time. Click to inspect PT PLN role">
+            <div class="kpi-top"><span class="kpi-index">EFFICIENCY</span><span class="kpi-badge">E-FILING</span></div>
             <div class="kpi-value" data-count-prefix="-" data-count-target="40" data-count-suffix="%">-40%</div>
             <p class="kpi-label">HR Operational Time</p>
             <p class="kpi-meta">Centralized e-filing across 100+ personnel</p>
@@ -181,8 +183,8 @@
             <span class="kpi-jump-hint" aria-hidden="true">Inspect PLN proof →</span>
           </article>
 
-          <article class="kpi-card reveal-item spotlight-card" style="--reveal-delay: 140ms" data-kpi-jump="pln" tabindex="0" role="button" aria-label="Delivery: 98% recruitment and SLA completion. Click to inspect PT PLN role">
-            <div class="kpi-top"><span class="kpi-index">DELIVERY</span><span class="kpi-dot-blue" aria-hidden="true"></span></div>
+          <article class="kpi-card glass-card reveal-item spotlight-card" style="--reveal-delay: 140ms" data-kpi-jump="pln" tabindex="0" role="button" aria-label="Delivery: 98% recruitment and SLA completion. Click to inspect PT PLN role">
+            <div class="kpi-top"><span class="kpi-index">DELIVERY</span><span class="kpi-dot" aria-hidden="true"></span></div>
             <div class="kpi-value" data-count-target="98" data-count-suffix="%">98%</div>
             <p class="kpi-label">Recruitment &amp; SLA Completion</p>
             <p class="kpi-meta">End-to-end hiring, onboarding &amp; offboarding</p>
@@ -190,8 +192,8 @@
             <span class="kpi-jump-hint" aria-hidden="true">Inspect PLN proof →</span>
           </article>
 
-          <article class="kpi-card reveal-item spotlight-card" style="--reveal-delay: 210ms" data-kpi-jump="telkom" tabindex="0" role="button" aria-label="Service: 92% FCR and 4.8 CSAT. Click to inspect PT Telkom role">
-            <div class="kpi-top"><span class="kpi-index">SERVICE</span><span class="kpi-badge-outline">+20% REV</span></div>
+          <article class="kpi-card glass-card reveal-item spotlight-card" style="--reveal-delay: 210ms" data-kpi-jump="telkom" tabindex="0" role="button" aria-label="Service: 92% FCR and 4.8 CSAT. Click to inspect PT Telkom role">
+            <div class="kpi-top"><span class="kpi-index">SERVICE</span><span class="kpi-badge">+20% REV</span></div>
             <div class="kpi-value"><span data-count-target="92" data-count-suffix="%">92%</span> <span class="kpi-slash">/</span> <span data-count-target="4.8">4.8</span></div>
             <p class="kpi-label">FCR &amp; CSAT (5.0 Scale)</p>
             <p class="kpi-meta">80+ daily complaints &amp; digital upselling</p>
@@ -202,63 +204,20 @@
       </div>
     </section>
 
-    <nav class="workspace-bar" id="workspace" aria-label="Portfolio sections">
-      <div class="container">
-        <div class="sub-tabs" role="tablist" aria-label="Portfolio sections">
-          <button type="button" class="sub-tab is-active" role="tab" id="tab-experience" aria-controls="experience" aria-selected="true" data-tab="experience">
-            <span class="sub-tab-icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
-              </svg>
-            </span>
-            <span class="sub-tab-text"><span class="sub-tab-title">Experience</span><span class="sub-tab-sub">3 Roles + Organization</span></span>
-            <span class="sub-tab-indicator" aria-hidden="true"></span>
-          </button>
-
-          <button type="button" class="sub-tab" role="tab" id="tab-capabilities" aria-controls="capabilities" aria-selected="false" data-tab="capabilities">
-            <span class="sub-tab-icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>
-              </svg>
-            </span>
-            <span class="sub-tab-text"><span class="sub-tab-title">Capabilities</span><span class="sub-tab-sub">Education &amp; Stack</span></span>
-            <span class="sub-tab-indicator" aria-hidden="true"></span>
-          </button>
-
-          <button type="button" class="sub-tab" role="tab" id="tab-credentials" aria-controls="credentials" aria-selected="false" data-tab="credentials">
-            <span class="sub-tab-icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>
-              </svg>
-            </span>
-            <span class="sub-tab-text"><span class="sub-tab-title">Credentials</span><span class="sub-tab-sub">3 Verified Certs</span></span>
-            <span class="sub-tab-indicator" aria-hidden="true"></span>
-          </button>
-
-          <button type="button" class="sub-tab" role="tab" id="tab-contact" aria-controls="contact" aria-selected="false" data-tab="contact">
-            <span class="sub-tab-icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>
-              </svg>
-            </span>
-            <span class="sub-tab-text"><span class="sub-tab-title">Contact</span><span class="sub-tab-sub">Direct Channels</span></span>
-            <span class="sub-tab-indicator" aria-hidden="true"></span>
-          </button>
-        </div>
-      </div>
-    </nav>
-
-    <section class="section section-alt tab-panel" id="experience" role="tabpanel" aria-labelledby="tab-experience">
+    <section class="section section-glow-left" id="experience">
       <div class="container">
         <div class="section-head">
           <div class="section-head-main">
-            <span class="section-index">EXPERIENCE</span>
+            <span class="section-index">01 // EXPERIENCE</span>
             <h2>Operational Track Record</h2>
-            <p class="section-desc">Filter by organization or view all roles to inspect KPI deliverables and redacted workflow artifacts.</p>
+            <p class="section-desc">End-to-end HR operations, enterprise customer care, and public administration deliverables with redacted proof artifacts.</p>
           </div>
           <div class="exp-view-controls" id="exp-view-controls" role="tablist" aria-label="Filter experience by company">
             <span class="exp-filter-glider" aria-hidden="true"></span>
-            <button type="button" class="exp-filter-btn is-active" role="tab" id="exp-tab-pln" aria-controls="exp-pln" aria-selected="true" data-exp-tab="pln">
+            <button type="button" class="exp-filter-btn is-active" role="tab" id="exp-tab-all" aria-selected="true" data-exp-tab="all">
+              <span>All</span><small>04</small>
+            </button>
+            <button type="button" class="exp-filter-btn" role="tab" id="exp-tab-pln" aria-controls="exp-pln" aria-selected="false" data-exp-tab="pln">
               <span>PT PLN (Persero)</span><small>2025–2026</small>
             </button>
             <button type="button" class="exp-filter-btn" role="tab" id="exp-tab-telkom" aria-controls="exp-telkom" aria-selected="false" data-exp-tab="telkom">
@@ -267,14 +226,14 @@
             <button type="button" class="exp-filter-btn" role="tab" id="exp-tab-diskominfo" aria-controls="exp-diskominfo" aria-selected="false" data-exp-tab="diskominfo">
               <span>Diskominfo Sukabumi</span><small>2022</small>
             </button>
-            <button type="button" class="exp-filter-btn" role="tab" id="exp-tab-all" aria-selected="false" data-exp-tab="all">
-              <span>All Roles</span><small>03</small>
+            <button type="button" class="exp-filter-btn" role="tab" id="exp-tab-hima" aria-controls="exp-hima" aria-selected="false" data-exp-tab="hima">
+              <span>Organization</span><small>2020–2021</small>
             </button>
           </div>
         </div>
 
         <div class="experience-list">
-          <article class="exp-item exp-panel spotlight-card" id="exp-pln" role="tabpanel" aria-labelledby="exp-tab-pln">
+          <article class="exp-item exp-panel glass-card reveal-item spotlight-card" id="exp-pln" aria-labelledby="exp-heading-pln">
             <div class="exp-meta">
               <div class="exp-org-badge">ENTERPRISE · ENERGY</div>
               <div class="exp-period">Mar 2025 – Jul 2026</div>
@@ -284,7 +243,7 @@
 
             <div class="exp-body">
               <div class="exp-header">
-                <h3>PT PLN (Persero)</h3>
+                <h3 id="exp-heading-pln">PT PLN (Persero)</h3>
                 <p class="exp-role">HR Generalist Staff</p>
               </div>
               <p class="exp-summary">
@@ -304,11 +263,11 @@
                   <span class="artifacts-hint">Click to inspect · PII redacted</span>
                 </div>
                 <div class="artifacts-grid">
-
                   <button type="button" class="artifact-card" data-lightbox-src="assets/img/pln-monitoring-dashboard.png" data-lightbox-title="Monitoring Dashboard — PT PLN (Persero)" data-lightbox-desc="Centralized personnel status, onboarding checklist, and compliance tracking across 100+ staff.">
                     <div class="artifact-thumb"><img src="assets/img/pln-monitoring-dashboard.png" alt="Monitoring Dashboard screenshot" loading="lazy"><span class="artifact-zoom" aria-hidden="true">Inspect</span></div>
                     <span class="artifact-name">Monitoring Dashboard</span>
                   </button>
+
                   <button type="button" class="artifact-card" data-lightbox-src="assets/img/pln-idp.png" data-lightbox-title="Individual Development Plan (IDP) — PT PLN (Persero)" data-lightbox-desc="Structured SMART developmental plan matrix tracking goals, mentor/HC role, measures, and results.">
                     <div class="artifact-thumb"><img src="assets/img/pln-idp.png" alt="Individual Development Plan template" loading="lazy"><span class="artifact-zoom" aria-hidden="true">Inspect</span></div>
                     <span class="artifact-name">Individual Development Plan</span>
@@ -319,11 +278,11 @@
                     <span class="artifact-name">Interview Schedule by Calendar</span>
                   </button>
 
-
                   <button type="button" class="artifact-card" data-lightbox-src="assets/img/pln-pkwt-admin.png" data-lightbox-title="Employee Contracts Administration — PT PLN (Persero)" data-lightbox-desc="PKWT onboarding document collection workflow following signed offering letters (recipient redacted).">
                     <div class="artifact-thumb"><img src="assets/img/pln-pkwt-admin.png" alt="PKWT document administration email" loading="lazy"><span class="artifact-zoom" aria-hidden="true">Inspect</span></div>
                     <span class="artifact-name">Employee Contracts Admin</span>
                   </button>
+
                   <button type="button" class="artifact-card" data-lightbox-src="assets/img/pln-candidate-experience.png" data-lightbox-title="Maintain Candidate Experience — PT PLN (Persero)" data-lightbox-desc="Empathetic candidate status follow-up and respectful rejection communication (candidate name redacted).">
                     <div class="artifact-thumb"><img src="assets/img/pln-candidate-experience.png" alt="Candidate experience WhatsApp communication" loading="lazy"><span class="artifact-zoom" aria-hidden="true">Inspect</span></div>
                     <span class="artifact-name">Maintain Candidate Experience</span>
@@ -333,7 +292,7 @@
             </div>
           </article>
 
-          <article class="exp-item exp-panel spotlight-card" id="exp-telkom" role="tabpanel" aria-labelledby="exp-tab-telkom" hidden>
+          <article class="exp-item exp-panel glass-card reveal-item spotlight-card" id="exp-telkom" aria-labelledby="exp-heading-telkom">
             <div class="exp-meta">
               <div class="exp-org-badge">ENTERPRISE · TELECOM</div>
               <div class="exp-period">Feb 2024 – Feb 2025</div>
@@ -343,7 +302,7 @@
 
             <div class="exp-body">
               <div class="exp-header">
-                <h3>PT Telkom Indonesia</h3>
+                <h3 id="exp-heading-telkom">PT Telkom Indonesia</h3>
                 <p class="exp-role">Customer Service Officer</p>
               </div>
               <p class="exp-summary">
@@ -363,7 +322,7 @@
                   <span class="artifacts-title">Work Artifacts</span>
                   <span class="artifacts-hint">Click to inspect · PII redacted</span>
                 </div>
-                <div class="artifacts-grid artifacts-grid-3">
+                <div class="artifacts-grid">
                   <button type="button" class="artifact-card" data-lightbox-src="assets/img/telkom-dashboard-checking.png" data-lightbox-title="Dashboard Checking — PT Telkom Indonesia" data-lightbox-desc="Real-time subscriber billing, provisioning, and quota diagnostics inside the DSC service console.">
                     <div class="artifact-thumb"><img src="assets/img/telkom-dashboard-checking.png" alt="Telkom DSC dashboard checking" loading="lazy"><span class="artifact-zoom" aria-hidden="true">Inspect</span></div>
                     <span class="artifact-name">Dashboard Checking</span>
@@ -383,7 +342,7 @@
             </div>
           </article>
 
-          <article class="exp-item exp-panel spotlight-card" id="exp-diskominfo" role="tabpanel" aria-labelledby="exp-tab-diskominfo" hidden>
+          <article class="exp-item exp-panel glass-card reveal-item spotlight-card" id="exp-diskominfo" aria-labelledby="exp-heading-diskominfo">
             <div class="exp-meta">
               <div class="exp-org-badge">GOVERNMENT · PUBLIC SERVICE</div>
               <div class="exp-period">Jun 2022 – Nov 2022</div>
@@ -393,7 +352,7 @@
 
             <div class="exp-body">
               <div class="exp-header">
-                <h3>Department of Communication and Informatics Sukabumi City</h3>
+                <h3 id="exp-heading-diskominfo">Department of Communication and Informatics Sukabumi City</h3>
                 <p class="exp-role">Administration Staff (Intern)</p>
               </div>
               <p class="exp-summary">
@@ -409,7 +368,7 @@
             </div>
           </article>
 
-          <article class="exp-item exp-panel spotlight-card" id="exp-hima" role="tabpanel" hidden>
+          <article class="exp-item exp-panel glass-card reveal-item spotlight-card" id="exp-hima" aria-labelledby="exp-heading-hima">
             <div class="exp-meta">
               <div class="exp-org-badge">STUDENT ORGANIZATION · HR</div>
               <div class="exp-period">2020 – 2021</div>
@@ -419,7 +378,7 @@
 
             <div class="exp-body">
               <div class="exp-header">
-                <h3>Public Administration Student Association</h3>
+                <h3 id="exp-heading-hima">Public Administration Student Association</h3>
                 <p class="exp-role">Head of Human Resources Department</p>
               </div>
               <p class="exp-summary">
@@ -437,21 +396,22 @@
         </div>
       </div>
     </section>
-    <section class="section tab-panel" id="capabilities" role="tabpanel" aria-labelledby="tab-capabilities" hidden>
+
+    <section class="section section-glow-right" id="capabilities">
       <div class="container">
         <div class="section-head">
           <div class="section-head-main">
-            <span class="section-index">CAPABILITIES &amp; EDUCATION</span>
+            <span class="section-index">02 // CAPABILITIES</span>
             <h2>Core Competencies &amp; Stack</h2>
             <p class="section-desc">Structured HR execution paired with analytics fluency, stakeholder empathy, and academic rigor.</p>
           </div>
         </div>
 
         <div class="bento-grid">
-          <article class="bento-card bento-edu reveal-item spotlight-card">
+          <article class="bento-card bento-edu glass-card reveal-item spotlight-card">
             <div class="bento-head">
               <h3>Academic Foundation</h3>
-              <span class="bento-tag-blue">2019 – 2024</span>
+              <span class="bento-tag-accent">2019 – 2024</span>
             </div>
             <div class="edu-bento-body">
               <div>
@@ -466,23 +426,238 @@
             </div>
           </article>
 
-          <article class="bento-card bento-hard reveal-item spotlight-card" style="--reveal-delay: 60ms">
+          <article class="bento-card bento-hard glass-card reveal-item spotlight-card" style="--reveal-delay: 60ms">
             <div class="bento-head">
               <h3>Hard Skills</h3>
-              <span class="bento-tag">HOVER TO MAP STACK</span>
+              <span class="bento-tag">HOVER OR CLICK TO MAP</span>
             </div>
             <ul class="indexed-list interactive-skills" id="hard-skills-list">
-              <li data-skill-tools="linkedin,jobstreet,kula,talenta,gforms,gemini"><span>01</span>Talent Acquisition</li>
-              <li data-skill-tools="hris,talenta,msoffice,gsheets,gdocs"><span>02</span>HR Operations</li>
-              <li data-skill-tools="hris,talenta,gdocs,gslides,gforms"><span>03</span>Employee Relations</li>
-              <li data-skill-tools="hris,talenta,msoffice,gsheets,gemini,claude"><span>04</span>Data Processing &amp; Analytics</li>
-              <li data-skill-tools="hris,talenta,msoffice,gsheets,gdocs"><span>05</span>Document Control &amp; E-Filing</li>
-              <li data-skill-tools="talenta,gslides,canva,gforms,claude"><span>06</span>People Development</li>
-              <li data-skill-tools="gsheets,gforms,canva,gemini"><span>07</span>Customer Experience Management</li>
+              <li data-skill-tools="linkedin,jobstreet,kula,talenta,gcalendar,gmail,gforms,gemini"><span>01</span>Talent Acquisition</li>
+              <li data-skill-tools="hris,talenta,msexcel,msword,gsheets,gdocs,gdrive,gmail"><span>02</span>HR Operations</li>
+              <li data-skill-tools="hris,talenta,msword,gdocs,gslides,gforms,gcalendar,gmail"><span>03</span>Employee Relations</li>
+              <li data-skill-tools="hris,talenta,msexcel,gsheets,gemini,claude"><span>04</span>Data Processing &amp; Analytics</li>
+              <li data-skill-tools="hris,talenta,msexcel,msword,gsheets,gdocs,gdrive,gmail"><span>05</span>Document Control &amp; E-Filing</li>
+              <li data-skill-tools="talenta,msppt,gslides,canva,gforms,claude"><span>06</span>People Development</li>
+              <li data-skill-tools="msexcel,gsheets,gforms,canva,gmail,gemini"><span>07</span>Customer Experience Management</li>
             </ul>
           </article>
 
-          <article class="bento-card bento-soft reveal-item spotlight-card" style="--reveal-delay: 120ms">
+          <article class="bento-card bento-tools glass-card reveal-item spotlight-card" style="--reveal-delay: 100ms">
+            <div class="bento-head">
+              <h3>Tools &amp; Platforms</h3>
+              <span class="bento-tag" id="tools-count-tag">18 ACTIVE</span>
+            </div>
+            <div class="tool-filters" role="group" aria-label="Filter tools by category">
+              <button type="button" class="tool-filter-chip is-active" data-tool-filter="all">All</button>
+              <button type="button" class="tool-filter-chip" data-tool-filter="hr">HR &amp; ATS</button>
+              <button type="button" class="tool-filter-chip" data-tool-filter="data">Data &amp; Docs</button>
+              <button type="button" class="tool-filter-chip" data-tool-filter="ai">AI &amp; Visual</button>
+            </div>
+            <ul class="tool-pills" id="tool-pills-list">
+              <li class="pill-accent" data-tool-id="hris" data-tool-cat="hr" data-tooltip="HRIS" tabindex="0" aria-label="HRIS" title="HRIS">
+                <svg class="tool-logo" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                  <rect width="32" height="32" rx="8" fill="#1D4ED8"/>
+                  <circle cx="13" cy="11.5" r="3.2" fill="#FFFFFF"/>
+                  <path d="M7.5 21.5c0-3 2.4-5 5.5-5s5.5 2 5.5 5" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+                  <rect x="20" y="9" width="5" height="3" rx="1" fill="#38BDF8"/>
+                  <rect x="20" y="14.5" width="5" height="3" rx="1" fill="#BAE6FD"/>
+                  <rect x="20" y="20" width="5" height="3" rx="1" fill="#38BDF8"/>
+                </svg>
+                <span class="sr-only">HRIS</span>
+              </li>
+
+              <li class="pill-accent" data-tool-id="talenta" data-tool-cat="hr" data-tooltip="Mekari Talenta" tabindex="0" aria-label="Mekari Talenta" title="Mekari Talenta">
+                <img class="tool-logo" src="https://www.google.com/s2/favicons?domain=talenta.co&amp;sz=128" alt="" width="30" height="30" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true;this.nextElementSibling.hidden=false;">
+                <svg class="tool-logo" viewBox="0 0 32 32" fill="none" aria-hidden="true" hidden>
+                  <rect width="32" height="32" rx="8" fill="#F22929"/>
+                  <path d="M8.5 11.5h15M16 11.5v11" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/>
+                </svg>
+                <span class="sr-only">Mekari Talenta</span>
+              </li>
+
+              <li class="pill-accent" data-tool-id="msexcel" data-tool-cat="data" data-tooltip="Microsoft Excel" tabindex="0" aria-label="Microsoft Excel" title="Microsoft Excel">
+                <svg class="tool-logo" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                  <rect x="10" y="4" width="18" height="24" rx="2.5" fill="#185C37"/>
+                  <path d="M10 6.5A2.5 2.5 0 0 1 12.5 4H19v6h-9V6.5Z" fill="#21A366"/>
+                  <path d="M19 4h6.5A2.5 2.5 0 0 1 28 6.5V10h-9V4Z" fill="#33C481"/>
+                  <rect x="10" y="10" width="9" height="6" fill="#107C41"/>
+                  <rect x="19" y="10" width="9" height="6" fill="#21A366"/>
+                  <rect x="19" y="16" width="9" height="6" fill="#107C41"/>
+                  <rect x="4" y="9" width="14" height="14" rx="2.5" fill="#107C41"/>
+                  <path d="M8.2 12.5 13.8 19.5M13.8 12.5 8.2 19.5" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round"/>
+                </svg>
+                <span class="sr-only">Microsoft Excel</span>
+              </li>
+
+              <li class="pill-accent" data-tool-id="msword" data-tool-cat="data" data-tooltip="Microsoft Word" tabindex="0" aria-label="Microsoft Word" title="Microsoft Word">
+                <svg class="tool-logo" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                  <path d="M12.5 4h13A2.5 2.5 0 0 1 28 6.5V10H10V6.5A2.5 2.5 0 0 1 12.5 4Z" fill="#41A5EE"/>
+                  <rect x="10" y="10" width="18" height="6" fill="#2B7CD3"/>
+                  <rect x="10" y="16" width="18" height="6" fill="#185ABD"/>
+                  <path d="M10 22h18v3.5a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 10 25.5V22Z" fill="#103F91"/>
+                  <rect x="4" y="9" width="14" height="14" rx="2.5" fill="#185ABD"/>
+                  <path d="M7.2 12.6 8.9 19.4 11 14.2 13.1 19.4 14.8 12.6" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span class="sr-only">Microsoft Word</span>
+              </li>
+
+              <li data-tool-id="msppt" data-tool-cat="data" data-tooltip="Microsoft PowerPoint" tabindex="0" aria-label="Microsoft PowerPoint" title="Microsoft PowerPoint">
+                <svg class="tool-logo" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                  <circle cx="18" cy="16" r="11" fill="#D24726"/>
+                  <path d="M18 5a11 11 0 0 1 11 11H18V5Z" fill="#F3704B"/>
+                  <path d="M18 5a11 11 0 0 0-11 11h11V5Z" fill="#ED6C47"/>
+                  <rect x="4" y="9" width="14" height="14" rx="2.5" fill="#C43E1C"/>
+                  <path d="M8.6 19.5v-7h2.8a2.2 2.2 0 1 1 0 4.4H8.6" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span class="sr-only">Microsoft PowerPoint</span>
+              </li>
+
+              <li class="pill-accent" data-tool-id="gsheets" data-tool-cat="data" data-tooltip="Google Sheets" tabindex="0" aria-label="Google Sheets" title="Google Sheets">
+                <svg class="tool-logo" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                  <path d="M8 3h11l7 7v17a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z" fill="#0F9D58"/>
+                  <path d="M19 3v5a2 2 0 0 0 2 2h5L19 3Z" fill="#0B7A43"/>
+                  <rect x="10" y="14" width="12" height="9" rx="1" stroke="#FFFFFF" stroke-width="1.6"/>
+                  <path d="M10 18.5h12M15.5 14v9" stroke="#FFFFFF" stroke-width="1.6"/>
+                </svg>
+                <span class="sr-only">Google Sheets</span>
+              </li>
+
+              <li data-tool-id="gdocs" data-tool-cat="data" data-tooltip="Google Docs" tabindex="0" aria-label="Google Docs" title="Google Docs">
+                <svg class="tool-logo" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                  <path d="M8 3h11l7 7v17a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z" fill="#4285F4"/>
+                  <path d="M19 3v5a2 2 0 0 0 2 2h5L19 3Z" fill="#2A62C5"/>
+                  <path d="M10.5 15h11M10.5 19h11M10.5 23h7" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <span class="sr-only">Google Docs</span>
+              </li>
+
+              <li data-tool-id="gslides" data-tool-cat="data" data-tooltip="Google Slides" tabindex="0" aria-label="Google Slides" title="Google Slides">
+                <svg class="tool-logo" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                  <path d="M8 3h11l7 7v17a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z" fill="#F4B400"/>
+                  <path d="M19 3v5a2 2 0 0 0 2 2h5L19 3Z" fill="#C99200"/>
+                  <rect x="10" y="14.5" width="12" height="8" rx="1.2" fill="#FFFFFF"/>
+                </svg>
+                <span class="sr-only">Google Slides</span>
+              </li>
+
+              <li data-tool-id="gforms" data-tool-cat="data" data-tooltip="Google Forms" tabindex="0" aria-label="Google Forms" title="Google Forms">
+                <svg class="tool-logo" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                  <path d="M8 3h11l7 7v17a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z" fill="#7248B9"/>
+                  <path d="M19 3v5a2 2 0 0 0 2 2h5L19 3Z" fill="#54318E"/>
+                  <circle cx="11" cy="15.5" r="1.2" fill="#FFFFFF"/><path d="M14.5 15.5h7" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
+                  <circle cx="11" cy="19.5" r="1.2" fill="#FFFFFF"/><path d="M14.5 19.5h7" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
+                  <circle cx="11" cy="23.5" r="1.2" fill="#FFFFFF"/><path d="M14.5 23.5h5" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+                <span class="sr-only">Google Forms</span>
+              </li>
+
+              <li class="pill-accent" data-tool-id="gdrive" data-tool-cat="data" data-tooltip="Google Drive" tabindex="0" aria-label="Google Drive" title="Google Drive">
+                <svg class="tool-logo" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                  <path d="M11.6 5h8.8l8.4 14.6h-8.8L11.6 5Z" fill="#FFBA00"/>
+                  <path d="M11.6 5 3.2 19.6l4.4 7.4L16 12.4 11.6 5Z" fill="#0066DA"/>
+                  <path d="M7.6 27h16.8l4.4-7.4H12L7.6 27Z" fill="#00AC47"/>
+                  <path d="M20 19.6h8.8l-4.4 7.4L20 19.6Z" fill="#EA4335"/>
+                  <path d="M12 19.6 7.6 27l-4.4-7.4H12Z" fill="#00832D"/>
+                  <path d="M11.6 5h8.8L16 12.4 11.6 5Z" fill="#2684FC"/>
+                </svg>
+                <span class="sr-only">Google Drive</span>
+              </li>
+
+              <li data-tool-id="gcalendar" data-tool-cat="data" data-tooltip="Google Calendar" tabindex="0" aria-label="Google Calendar" title="Google Calendar">
+                <svg class="tool-logo" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                  <rect x="4" y="4" width="24" height="24" rx="4" fill="#FFFFFF"/>
+                  <path d="M8 4h16a4 4 0 0 1 4 4v3H4V8a4 4 0 0 1 4-4Z" fill="#4285F4"/>
+                  <path d="M4 11h5v13H8a4 4 0 0 1-4-4v-9Z" fill="#4285F4"/>
+                  <path d="M23 11h5v11h-5V11Z" fill="#FBBC04"/>
+                  <path d="M4 23h19v5H8a4 4 0 0 1-4-4v-1Z" fill="#34A853"/>
+                  <path d="M23 22h5l-5 6v-6Z" fill="#EA4335"/>
+                  <rect x="9" y="9" width="14" height="14" rx="1" fill="#FFFFFF"/>
+                  <text x="16" y="19.5" text-anchor="middle" font-family="sans-serif" font-size="10.5" font-weight="700" fill="#1A73E8">31</text>
+                </svg>
+                <span class="sr-only">Google Calendar</span>
+              </li>
+
+              <li data-tool-id="gmail" data-tool-cat="data" data-tooltip="Gmail" tabindex="0" aria-label="Gmail" title="Gmail">
+                <svg class="tool-logo" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                  <path d="M4 15.5V36a3 3 0 0 0 3 3h6V22.25L4 15.5Z" fill="#4285F4"/>
+                  <path d="M44 15.5V36a3 3 0 0 1-3 3h-6V22.25L44 15.5Z" fill="#34A853"/>
+                  <path d="M13 13.25 24 21.5l11-8.25v9L24 30.5 13 22.25v-9Z" fill="#EA4335"/>
+                  <path d="M4 15.5v-3C4 9.3 7.6 9.2 10 11l3 2.25v9L4 15.5Z" fill="#C5221F"/>
+                  <path d="M35 13.25 38 11c2.4-1.8 6-1.7 6 1.5v3l-9 6.75v-9Z" fill="#FBBC04"/>
+                </svg>
+                <span class="sr-only">Gmail</span>
+              </li>
+
+              <li data-tool-id="linkedin" data-tool-cat="hr" data-tooltip="LinkedIn" tabindex="0" aria-label="LinkedIn" title="LinkedIn">
+                <svg class="tool-logo" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                  <rect width="32" height="32" rx="7" fill="#0A66C2"/>
+                  <circle cx="10.2" cy="10.2" r="2" fill="#FFFFFF"/>
+                  <rect x="8.5" y="13.8" width="3.4" height="10.2" rx="0.6" fill="#FFFFFF"/>
+                  <path d="M14.6 13.8h3.2v1.5h.1c.6-1 1.8-1.8 3.4-1.8 3.2 0 4.2 2 4.2 4.9V24h-3.4v-4.9c0-1.3-.3-2.4-1.8-2.4-1.5 0-2.3 1-2.3 2.4V24h-3.4V13.8Z" fill="#FFFFFF"/>
+                </svg>
+                <span class="sr-only">LinkedIn</span>
+              </li>
+
+              <li data-tool-id="jobstreet" data-tool-cat="hr" data-tooltip="JobStreet by SEEK" tabindex="0" aria-label="JobStreet by SEEK" title="JobStreet by SEEK">
+                <img class="tool-logo" src="https://www.google.com/s2/favicons?domain=jobstreet.com&amp;sz=128" alt="" width="30" height="30" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true;this.nextElementSibling.hidden=false;">
+                <svg class="tool-logo" viewBox="0 0 32 32" fill="none" aria-hidden="true" hidden>
+                  <rect width="32" height="32" rx="8" fill="#0D3880"/>
+                  <path d="M11 9.5 21 16l-10 6.5V9.5Z" fill="#E60278"/>
+                </svg>
+                <span class="sr-only">JobStreet by SEEK</span>
+              </li>
+
+              <li data-tool-id="kula" data-tool-cat="hr" data-tooltip="Kula" tabindex="0" aria-label="Kula" title="Kula">
+                <img class="tool-logo" src="https://www.google.com/s2/favicons?domain=kula.ai&amp;sz=128" alt="" width="30" height="30" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true;this.nextElementSibling.hidden=false;">
+                <svg class="tool-logo" viewBox="0 0 32 32" fill="none" aria-hidden="true" hidden>
+                  <rect width="32" height="32" rx="8" fill="#FF5723"/>
+                  <path d="M11.5 9v14M20.5 9.5 13 16l7.5 6.5" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span class="sr-only">Kula</span>
+              </li>
+
+              <li data-tool-id="canva" data-tool-cat="ai" data-tooltip="Canva" tabindex="0" aria-label="Canva" title="Canva">
+                <img class="tool-logo" src="https://www.google.com/s2/favicons?domain=canva.com&amp;sz=128" alt="" width="30" height="30" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true;this.nextElementSibling.hidden=false;">
+                <svg class="tool-logo" viewBox="0 0 32 32" fill="none" aria-hidden="true" hidden>
+                  <defs>
+                    <linearGradient id="canvaGrad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#00C4CC"/><stop offset="0.55" stop-color="#5A32FA"/><stop offset="1" stop-color="#7D2AE8"/>
+                    </linearGradient>
+                  </defs>
+                  <circle cx="16" cy="16" r="15" fill="url(#canvaGrad)"/>
+                  <path d="M20.5 12.2c-.8-1.4-2.2-2.2-4-2.2-3.3 0-5.8 2.8-5.8 6.2 0 3.2 2.2 5.6 5.4 5.6 2 0 3.6-.9 4.5-2.4" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/>
+                </svg>
+                <span class="sr-only">Canva</span>
+              </li>
+
+              <li data-tool-id="gemini" data-tool-cat="ai" data-tooltip="Gemini CLI" tabindex="0" aria-label="Gemini CLI" title="Gemini CLI">
+                <svg class="tool-logo" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="geminiGrad" x1="4" y1="4" x2="28" y2="28" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#4285F4"/><stop offset="0.55" stop-color="#9B72CB"/><stop offset="1" stop-color="#38BDF8"/>
+                    </linearGradient>
+                  </defs>
+                  <path d="M16 3C16 10.2 21.8 16 29 16C21.8 16 16 21.8 16 29C16 21.8 10.2 16 3 16C10.2 16 16 10.2 16 3Z" fill="url(#geminiGrad)"/>
+                </svg>
+                <span class="sr-only">Gemini CLI</span>
+              </li>
+
+              <li data-tool-id="claude" data-tool-cat="ai" data-tooltip="Claude Code" tabindex="0" aria-label="Claude Code" title="Claude Code">
+                <img class="tool-logo" src="https://www.google.com/s2/favicons?domain=claude.ai&amp;sz=128" alt="" width="30" height="30" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true;this.nextElementSibling.hidden=false;">
+                <svg class="tool-logo" viewBox="0 0 32 32" fill="none" aria-hidden="true" hidden>
+                  <g stroke="#D97757" stroke-width="2.6" stroke-linecap="round">
+                    <line x1="16" y1="4" x2="16" y2="28"/>
+                    <line x1="4" y1="16" x2="28" y2="16"/>
+                    <line x1="7.5" y1="7.5" x2="24.5" y2="24.5"/>
+                    <line x1="24.5" y1="7.5" x2="7.5" y2="24.5"/>
+                  </g>
+                </svg>
+                <span class="sr-only">Claude Code</span>
+              </li>
+            </ul>
+          </article>
+
+          <article class="bento-card bento-soft glass-card reveal-item spotlight-card" style="--reveal-delay: 140ms">
             <div class="bento-head">
               <h3>Soft Skills</h3>
               <span class="bento-tag">05 TRAITS</span>
@@ -496,7 +671,7 @@
             </ul>
           </article>
 
-          <article class="bento-card bento-soft reveal-item spotlight-card" style="--reveal-delay: 160ms">
+          <article class="bento-card bento-lang glass-card reveal-item spotlight-card" style="--reveal-delay: 180ms">
             <div class="bento-head">
               <h3>Languages</h3>
               <span class="bento-tag">02 LANGUAGES</span>
@@ -506,50 +681,22 @@
               <li><span>02</span>English: IELTS General Training — Overall Band 5.0 (CEFR B1)</li>
             </ul>
           </article>
-
-          <article class="bento-card bento-tools reveal-item spotlight-card" style="--reveal-delay: 180ms">
-            <div class="bento-head">
-              <h3>Tools &amp; Platforms</h3>
-              <span class="bento-tag" id="tools-count-tag">13 ACTIVE</span>
-            </div>
-            <div class="tool-filters" role="group" aria-label="Filter tools by category">
-              <button type="button" class="tool-filter-chip is-active" data-tool-filter="all">All</button>
-              <button type="button" class="tool-filter-chip" data-tool-filter="hr">HR &amp; ATS</button>
-              <button type="button" class="tool-filter-chip" data-tool-filter="data">Data &amp; Docs</button>
-              <button type="button" class="tool-filter-chip" data-tool-filter="ai">AI &amp; Visual</button>
-            </div>
-            <ul class="tool-pills" id="tool-pills-list">
-              <li class="pill-accent" data-tool-id="hris" data-tool-cat="hr">HRIS</li>
-              <li class="pill-accent" data-tool-id="talenta" data-tool-cat="hr">Mekari Talenta</li>
-              <li class="pill-accent" data-tool-id="msoffice" data-tool-cat="data">Microsoft Office</li>
-              <li class="pill-accent" data-tool-id="gsheets" data-tool-cat="data">Google Sheets</li>
-              <li data-tool-id="gdocs" data-tool-cat="data">Google Docs</li>
-              <li data-tool-id="gslides" data-tool-cat="data">Google Slides</li>
-              <li data-tool-id="gforms" data-tool-cat="data">Google Forms</li>
-              <li data-tool-id="linkedin" data-tool-cat="hr">LinkedIn</li>
-              <li data-tool-id="jobstreet" data-tool-cat="hr">JobStreet by SEEK</li>
-              <li data-tool-id="kula" data-tool-cat="hr">Kula</li>
-              <li data-tool-id="canva" data-tool-cat="ai">Canva</li>
-              <li data-tool-id="gemini" data-tool-cat="ai">Gemini CLI</li>
-              <li data-tool-id="claude" data-tool-cat="ai">Claude Code</li>
-            </ul>
-          </article>
         </div>
       </div>
     </section>
 
-    <section class="section section-alt tab-panel" id="credentials" role="tabpanel" aria-labelledby="tab-credentials" hidden>
+    <section class="section section-glow-center" id="credentials">
       <div class="container">
         <div class="section-head">
           <div class="section-head-main">
-            <span class="section-index">CREDENTIALS</span>
+            <span class="section-index">03 // CREDENTIALS</span>
             <h2>Verified Certifications</h2>
             <p class="section-desc">Credentials in talent acquisition, AI career readiness, and English proficiency (sensitive IDs redacted).</p>
           </div>
         </div>
 
         <div class="certs-grid">
-          <article class="cert-card reveal-item spotlight-card">
+          <article class="cert-card glass-card reveal-item spotlight-card">
             <button type="button" class="cert-thumb" data-lightbox-src="assets/img/cert-coursera.png" data-lightbox-title="Recruiting, Hiring, and Onboarding Employees — University of Minnesota (Coursera)" data-lightbox-desc="Completed November 2026 · Human Resources: HR for People Managers Specialization.">
               <img src="assets/img/cert-coursera.png" alt="University of Minnesota Coursera Certificate" loading="lazy">
               <span class="cert-inspect" aria-hidden="true">View Credential</span>
@@ -561,7 +708,7 @@
             </div>
           </article>
 
-          <article class="cert-card reveal-item spotlight-card" style="--reveal-delay: 80ms">
+          <article class="cert-card glass-card reveal-item spotlight-card" style="--reveal-delay: 80ms">
             <button type="button" class="cert-thumb" data-lightbox-src="assets/img/cert-asean.png" data-lightbox-title="AI Career Readiness — ASEAN Foundation" data-lightbox-desc="Completed October 2026 · ASEAN Foundation.">
               <img src="assets/img/cert-asean.png" alt="ASEAN Foundation AI Career Readiness Certificate" loading="lazy">
               <span class="cert-inspect" aria-hidden="true">View Credential</span>
@@ -573,7 +720,7 @@
             </div>
           </article>
 
-          <article class="cert-card reveal-item spotlight-card" style="--reveal-delay: 160ms">
+          <article class="cert-card glass-card reveal-item spotlight-card" style="--reveal-delay: 160ms">
             <button type="button" class="cert-thumb" data-lightbox-src="assets/img/cert-ielts.png" data-lightbox-desc="IELTS General Training · Overall Band 5.0 (CEFR B1) · IDP Education Ltd · Test Date: Jun 2025 · Candidate ID &amp; DOB redacted." data-lightbox-title="IELTS General Training — Overall Band 5.0 (CEFR B1)">
               <img src="assets/img/cert-ielts.png" alt="IELTS General Training Test Report Form (redacted)" loading="lazy">
               <span class="cert-inspect" aria-hidden="true">View Credential</span>
@@ -588,44 +735,54 @@
       </div>
     </section>
 
-    <section class="section tab-panel" id="contact" role="tabpanel" aria-labelledby="tab-contact" hidden>
+    <section class="section section-contact" id="contact">
       <div class="container">
-        <div class="contact-banner reveal-item spotlight-card">
+        <div class="contact-banner glass-card reveal-item spotlight-card">
           <div class="contact-banner-top">
             <div>
-              <span class="section-index contact-index">CONNECT</span>
+              <span class="section-index">04 // CONNECT</span>
               <h2>Ready to strengthen your HR &amp; People Operations team.</h2>
               <p class="contact-desc">Open to HR Operations, Talent Acquisition, People Operations, and Customer Experience roles in Jakarta or hybrid environments.</p>
-            </div>
-            <div>
-              <a class="btn btn-blue" data-magnetic href="https://wa.me/6285178220802" target="_blank" rel="noopener noreferrer">
-                <span>Message on WhatsApp</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/>
-                </svg>
-              </a>
             </div>
           </div>
 
           <div class="contact-grid">
-            <a class="contact-item" href="https://wa.me/6285178220802" target="_blank" rel="noopener noreferrer">
-              <span class="contact-k">Phone / WhatsApp</span>
-              <span class="contact-v">+62 851-7822-0802</span>
+            <a class="contact-item" data-magnetic href="https://wa.me/6285178220802" target="_blank" rel="noopener noreferrer" data-tooltip="WhatsApp · +62 851-7822-0802" aria-label="WhatsApp: +62 851-7822-0802" title="WhatsApp: +62 851-7822-0802">
+              <svg class="contact-logo" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                <rect width="32" height="32" rx="8" fill="#25D366"/>
+                <path d="M8.5 23.5l1.3-3.7a7.8 7.8 0 1 1 3 2.5l-4.3 1.2Z" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M13.3 13.6c.2-.4.5-.5.8-.5h.5c.2 0 .4.1.5.4l.7 1.6c.1.2.1.5-.1.7l-.5.6c.6 1 1.4 1.8 2.4 2.4l.6-.5c.2-.2.5-.2.7-.1l1.6.7c.3.1.4.3.4.5v.5c0 .3-.1.6-.5.8-.6.3-1.6.4-2.8-.1-1.4-.6-2.8-1.9-3.5-3.4-.6-1.2-.5-2.3-.2-2.9Z" fill="#FFFFFF"/>
+              </svg>
+              <span class="sr-only">WhatsApp +62 851-7822-0802</span>
             </a>
 
-            <button class="contact-item contact-btn" type="button" data-copy="ariiimochammad@gmail.com" data-label="Email">
-              <span class="contact-k">Email <span class="copy-hint">(Click to copy)</span></span>
-              <span class="contact-v">ariiimochammad@gmail.com</span>
+            <button class="contact-item contact-btn" data-magnetic type="button" data-copy="ariiimochammad@gmail.com" data-label="Email" data-tooltip="Copy Email · ariiimochammad@gmail.com" aria-label="Copy Email: ariiimochammad@gmail.com" title="Copy Email: ariiimochammad@gmail.com">
+              <svg class="contact-logo" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                <path d="M4 15.5V36a3 3 0 0 0 3 3h6V22.25L4 15.5Z" fill="#4285F4"/>
+                <path d="M44 15.5V36a3 3 0 0 1-3 3h-6V22.25L44 15.5Z" fill="#34A853"/>
+                <path d="M13 13.25 24 21.5l11-8.25v9L24 30.5 13 22.25v-9Z" fill="#EA4335"/>
+                <path d="M4 15.5v-3C4 9.3 7.6 9.2 10 11l3 2.25v9L4 15.5Z" fill="#C5221F"/>
+                <path d="M35 13.25 38 11c2.4-1.8 6-1.7 6 1.5v3l-9 6.75v-9Z" fill="#FBBC04"/>
+              </svg>
+              <span class="sr-only copy-btn-label">Copy Email</span>
             </button>
 
-            <div class="contact-item">
-              <span class="contact-k">Location</span>
-              <span class="contact-v">Central Jakarta, Indonesia</span>
-            </div>
+            <a class="contact-item" data-magnetic href="https://maps.google.com/?q=Central+Jakarta,+Indonesia" target="_blank" rel="noopener noreferrer" data-tooltip="Central Jakarta, Indonesia" aria-label="Location: Central Jakarta, Indonesia" title="Central Jakarta, Indonesia">
+              <svg class="contact-logo" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                <path d="M16 4c-5 0-9 3.9-9 8.8 0 6.2 7.3 13.7 8.4 14.8a.8.8 0 0 0 1.2 0c1.1-1.1 8.4-8.6 8.4-14.8C25 7.9 21 4 16 4Z" fill="#EA4335"/>
+                <circle cx="16" cy="12.8" r="3.4" fill="#FFFFFF"/>
+              </svg>
+              <span class="sr-only">Central Jakarta, Indonesia</span>
+            </a>
 
-            <a class="contact-item" href="https://www.linkedin.com/in/ariiimochammad/" target="_blank" rel="noopener noreferrer">
-              <span class="contact-k">LinkedIn</span>
-              <span class="contact-v">https://www.linkedin.com/in/ariiimochammad/</span>
+            <a class="contact-item" data-magnetic href="https://www.linkedin.com/in/ariiimochammad" target="_blank" rel="noopener noreferrer" data-tooltip="LinkedIn · /in/ariiimochammad" aria-label="LinkedIn: linkedin.com/in/ariiimochammad" title="LinkedIn">
+              <svg class="contact-logo" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                <rect width="32" height="32" rx="7" fill="#0A66C2"/>
+                <circle cx="10.2" cy="10.2" r="2" fill="#FFFFFF"/>
+                <rect x="8.5" y="13.8" width="3.4" height="10.2" rx="0.6" fill="#FFFFFF"/>
+                <path d="M14.6 13.8h3.2v1.5h.1c.6-1 1.8-1.8 3.4-1.8 3.2 0 4.2 2 4.2 4.9V24h-3.4v-4.9c0-1.3-.3-2.4-1.8-2.4-1.5 0-2.3 1-2.3 2.4V24h-3.4V13.8Z" fill="#FFFFFF"/>
+              </svg>
+              <span class="sr-only">LinkedIn</span>
             </a>
           </div>
         </div>
@@ -639,7 +796,7 @@
       <span class="footer-links">
         <span>Redacted public portfolio</span>
         <span aria-hidden="true">·</span>
-        <a href="assets/cv/Muhamad%20Ari%20Ramadhan_CV.pdf" download="Muhamad Ari Ramadhan_CV.pdf">Download CV</a>
+        <a href="assets/cv/Muhamad%20Ari%20Ramadhan_CV.pdf" target="_blank" rel="noopener noreferrer">View CV</a>
       </span>
     </div>
   </footer>
@@ -677,7 +834,7 @@
         </div>
       </div>
       <div class="lightbox-stage">
-        <img id="lightbox-img" src="" alt="">
+        <img id="lightbox-img" alt="">
       </div>
     </div>
   </div>

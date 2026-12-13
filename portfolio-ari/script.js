@@ -2,9 +2,8 @@
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
 
-  const VALID_TABS = ["experience", "capabilities", "credentials", "contact"];
-  const VALID_EXP = ["pln", "telkom", "diskominfo", "all"];
-  const ROLES = ["HR Generalist"];
+  const SECTION_IDS = ["experience", "capabilities", "credentials", "contact"];
+  const VALID_EXP = ["all", "pln", "telkom", "diskominfo", "hima"];
 
   const root = document.documentElement;
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -20,38 +19,80 @@
     const isDark = theme === "dark";
     root.dataset.theme = theme;
     themeToggle?.setAttribute("aria-pressed", String(isDark));
-    if (themeLabel) themeLabel.textContent = isDark ? "Light" : "Dark";
-    themeMeta?.setAttribute("content", isDark ? "#09090b" : "#ffffff");
+    if (themeLabel) themeLabel.textContent = isDark ? "Switch to light mode" : "Switch to dark mode";
+    themeMeta?.setAttribute("content", isDark ? "#010722" : "#F3F7FD");
     if (persist) {
       try { localStorage.setItem("portfolio-theme", theme); } catch {}
     }
   }
 
-  applyTheme(root.dataset.theme || "light");
+  applyTheme(root.dataset.theme || "dark");
   themeToggle?.addEventListener("click", () => applyTheme(root.dataset.theme === "dark" ? "light" : "dark", true));
 
-  // 2. Scroll Progress Bar
+  // 2. Mobile Navigation Drawer
+  const mobileMenuBtn = $("#mobile-menu-btn");
+  const mobileDrawer = $("#mobile-nav-drawer");
+
+  function setMobileMenu(open) {
+    if (!mobileMenuBtn || !mobileDrawer) return;
+    mobileDrawer.hidden = !open;
+    mobileMenuBtn.setAttribute("aria-expanded", String(open));
+  }
+
+  mobileMenuBtn?.addEventListener("click", (e) => {
+    e.stopPropagation();
+    setMobileMenu(mobileMenuBtn.getAttribute("aria-expanded") !== "true");
+  });
+
+  $$("a", mobileDrawer || root).forEach((link) => {
+    if (mobileDrawer?.contains(link)) link.addEventListener("click", () => setMobileMenu(false));
+  });
+
+  document.addEventListener("click", (e) => {
+    if (mobileDrawer && !mobileDrawer.hidden && !mobileDrawer.contains(e.target) && !mobileMenuBtn?.contains(e.target)) {
+      setMobileMenu(false);
+    }
+  });
+
+  // 3. Scroll Progress Bar & Active Section Scrollspy
   const progressEl = $("#scroll-progress");
+  const navLinks = $$("[data-nav-link]");
+  const sections = SECTION_IDS.map((id) => $(`#${id}`)).filter(Boolean);
   let scrollQueued = false;
 
-  function updateProgress() {
+  function setActiveNav(id) {
+    navLinks.forEach((link) => link.classList.toggle("is-active", link.dataset.navLink === id));
+  }
+
+  function updateOnScroll() {
     scrollQueued = false;
-    if (!progressEl) return;
-    const max = root.scrollHeight - innerHeight;
-    const ratio = max > 4 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
-    progressEl.style.setProperty("--scroll-progress", ratio.toFixed(4));
+    if (progressEl) {
+      const max = root.scrollHeight - innerHeight;
+      const ratio = max > 4 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
+      progressEl.style.setProperty("--scroll-progress", ratio.toFixed(4));
+    }
+
+    const offset = ($(".site-header")?.offsetHeight || 86) + 120;
+    let activeId = "";
+    for (const sec of sections) {
+      if (sec.getBoundingClientRect().top <= offset) activeId = sec.id;
+    }
+    if (innerHeight + scrollY >= root.scrollHeight - 24 && sections.length) {
+      activeId = sections[sections.length - 1].id;
+    }
+    setActiveNav(activeId);
   }
 
   addEventListener("scroll", () => {
     if (!scrollQueued) {
       scrollQueued = true;
-      requestAnimationFrame(updateProgress);
+      requestAnimationFrame(updateOnScroll);
     }
   }, { passive: true });
-  addEventListener("resize", updateProgress, { passive: true });
-  updateProgress();
+  addEventListener("resize", updateOnScroll, { passive: true });
+  updateOnScroll();
 
-  // 3. Fine-Pointer Effects (Spotlight, 3D Tilt, Magnetic)
+  // 4. Fine-Pointer Effects (Spotlight, 3D Tilt, Magnetic)
   if (finePointer && !reducedMotion) {
     const hero = $(".hero");
     hero?.addEventListener("pointermove", (e) => {
@@ -68,8 +109,8 @@
       const px = (e.clientX - r.left) / r.width;
       const py = (e.clientY - r.top) / r.height;
       tilt.classList.add("is-tilting");
-      tilt.style.setProperty("--tilt-x", `${((0.5 - py) * 10).toFixed(2)}deg`);
-      tilt.style.setProperty("--tilt-y", `${((px - 0.5) * 10).toFixed(2)}deg`);
+      tilt.style.setProperty("--tilt-x", `${((0.5 - py) * 8).toFixed(2)}deg`);
+      tilt.style.setProperty("--tilt-y", `${((px - 0.5) * 8).toFixed(2)}deg`);
       tilt.style.setProperty("--sheen-x", `${(px * 100).toFixed(1)}%`);
       tilt.style.setProperty("--sheen-y", `${(py * 100).toFixed(1)}%`);
     });
@@ -82,8 +123,8 @@
     $$("[data-magnetic]").forEach((el) => {
       el.addEventListener("pointermove", (e) => {
         const r = el.getBoundingClientRect();
-        el.style.setProperty("--mag-x", `${((e.clientX - (r.left + r.width / 2)) * 0.18).toFixed(2)}px`);
-        el.style.setProperty("--mag-y", `${((e.clientY - (r.top + r.height / 2)) * 0.22).toFixed(2)}px`);
+        el.style.setProperty("--mag-x", `${((e.clientX - (r.left + r.width / 2)) * 0.16).toFixed(2)}px`);
+        el.style.setProperty("--mag-y", `${((e.clientY - (r.top + r.height / 2)) * 0.2).toFixed(2)}px`);
       });
       el.addEventListener("pointerleave", () => {
         el.style.setProperty("--mag-x", "0px");
@@ -98,42 +139,6 @@
         card.style.setProperty("--my", `${(e.clientY - r.top).toFixed(1)}px`);
       });
     });
-  }
-
-  // 4. Hero Role Rotator
-  const rotator = $("#role-rotator");
-  const roleItem = $(".role-rotator-item", rotator || root);
-  let roleIdx = 0;
-  let rolePaused = false;
-  let roleBusy = false;
-
-  function cycleRole() {
-    if (!roleItem || roleBusy) return;
-    roleIdx = (roleIdx + 1) % ROLES.length;
-    if (reducedMotion) {
-      roleItem.textContent = ROLES[roleIdx];
-      return;
-    }
-    roleBusy = true;
-    roleItem.classList.add("is-exiting");
-    setTimeout(() => {
-      roleItem.textContent = ROLES[roleIdx];
-      roleItem.classList.replace("is-exiting", "is-entering");
-      requestAnimationFrame(() => requestAnimationFrame(() => {
-        roleItem.classList.remove("is-entering");
-        setTimeout(() => { roleBusy = false; }, 240);
-      }));
-    }, 210);
-  }
-
-  if (rotator) {
-    rotator.title = "HR Generalist";
-    rotator.addEventListener("click", cycleRole);
-    rotator.addEventListener("pointerenter", () => { rolePaused = true; });
-    rotator.addEventListener("pointerleave", () => { rolePaused = false; });
-    if (!reducedMotion) {
-      setInterval(() => { if (!rolePaused && !document.hidden) cycleRole(); }, 3200);
-    }
   }
 
   // 5. Counters & Scroll Reveal
@@ -165,7 +170,7 @@
 
   const revealItems = $$(".reveal-item");
   if (reducedMotion || !("IntersectionObserver" in window)) {
-    revealItems.forEach((el) => el.classList.add("is-revealed"));
+    revealItems.forEach(revealEl);
   } else {
     const io = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
@@ -173,39 +178,14 @@
         revealEl(entry.target);
         io.unobserve(entry.target);
       });
-    }, { threshold: 0.14 });
+    }, { threshold: 0.1 });
     revealItems.forEach((el) => io.observe(el));
   }
 
-  // 6. Tabs, Header Dropdown & Nested Experience Filter
-  const subTabs = $$(".sub-tab[data-tab]");
-  const tabPanels = $$(".tab-panel");
-  const workspaceBar = $("#workspace");
-  const dropdownWrap = $("#header-dropdown");
-  const dropdownTrigger = $("#dropdown-trigger");
-  const dropdownMenu = $("#header-dropdown-menu");
-  const dropdownItems = $$("[data-tab-jump]");
+  // 6. Experience Company Filter (Open Vertical Scroll, defaults to All)
   const expControls = $("#exp-view-controls");
   const expTabs = $$(".exp-filter-btn[data-exp-tab]");
   const expPanels = $$(".exp-panel");
-
-  expPanels.forEach((panel) => {
-    $$(".artifact-card", panel).forEach((card, i) => card.style.setProperty("--item-idx", String(i)));
-  });
-
-  function setDropdown(open) {
-    if (!dropdownTrigger || !dropdownMenu) return;
-    dropdownMenu.hidden = !open;
-    dropdownTrigger.setAttribute("aria-expanded", String(open));
-  }
-
-  dropdownTrigger?.addEventListener("click", (e) => {
-    e.stopPropagation();
-    setDropdown(dropdownTrigger.getAttribute("aria-expanded") !== "true");
-  });
-  document.addEventListener("click", (e) => {
-    if (dropdownMenu && !dropdownMenu.hidden && !dropdownWrap?.contains(e.target)) setDropdown(false);
-  });
 
   function updateExpGlider() {
     if (!expControls || !expTabs.length || !expControls.offsetParent) return;
@@ -218,79 +198,48 @@
     }
   }
 
-  function setActiveTab(name, { updateHash = false, scrollToBar = false } = {}) {
-    if (!VALID_TABS.includes(name)) return;
-    subTabs.forEach((btn) => {
-      const active = btn.dataset.tab === name;
-      btn.classList.toggle("is-active", active);
-      btn.setAttribute("aria-selected", String(active));
-      btn.tabIndex = active ? 0 : -1;
-    });
-    dropdownItems.forEach((item) => item.classList.toggle("is-active", item.dataset.tabJump === name));
-    tabPanels.forEach((panel) => {
-      const active = panel.id === name;
-      panel.hidden = !active;
-      if (active) $$(".reveal-item", panel).forEach(revealEl);
-    });
-    if (name === "experience") requestAnimationFrame(updateExpGlider);
-    if (updateHash) history.replaceState?.(null, "", `#${name}`);
-    if (scrollToBar && workspaceBar) {
-      const headerH = $(".site-header")?.offsetHeight || 68;
-      scrollTo({ top: Math.max(0, workspaceBar.getBoundingClientRect().top + scrollY - headerH), behavior: reducedMotion ? "auto" : "smooth" });
-    }
-    requestAnimationFrame(updateProgress);
-  }
-
   function setActiveCompany(key) {
-    const target = VALID_EXP.includes(key) ? key : "pln";
+    const target = VALID_EXP.includes(key) ? key : "all";
     expTabs.forEach((btn) => {
       const active = btn.dataset.expTab === target;
       btn.classList.toggle("is-active", active);
       btn.setAttribute("aria-selected", String(active));
       btn.tabIndex = active ? 0 : -1;
     });
-    expPanels.forEach((panel) => { panel.hidden = target !== "all" && panel.id !== `exp-${target}`; });
-    requestAnimationFrame(() => { updateExpGlider(); updateProgress(); });
-  }
-
-  function bindArrowKeys(buttons, onSelect) {
-    buttons.forEach((btn, i) => {
-      btn.addEventListener("keydown", (e) => {
-        const moves = { ArrowRight: (i + 1) % buttons.length, ArrowLeft: (i - 1 + buttons.length) % buttons.length, Home: 0, End: buttons.length - 1 };
-        if (!(e.key in moves)) return;
-        e.preventDefault();
-        const next = buttons[moves[e.key]];
-        next.focus();
-        onSelect(next);
-      });
+    expPanels.forEach((panel) => {
+      const show = target === "all" || panel.id === `exp-${target}`;
+      panel.hidden = !show;
+      if (show) revealEl(panel);
     });
+    requestAnimationFrame(() => { updateExpGlider(); updateOnScroll(); });
   }
 
-  subTabs.forEach((btn) => btn.addEventListener("click", () => {
-    setActiveTab(btn.dataset.tab, { updateHash: true, scrollToBar: true });
-    btn.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", inline: "center", block: "nearest" });
-  }));
-  bindArrowKeys(subTabs, (btn) => setActiveTab(btn.dataset.tab, { updateHash: true }));
-
-  dropdownItems.forEach((item) => item.addEventListener("click", () => {
-    setDropdown(false);
-    setActiveTab(item.dataset.tabJump, { updateHash: true, scrollToBar: true });
-  }));
-
-  expTabs.forEach((btn) => btn.addEventListener("click", () => setActiveCompany(btn.dataset.expTab)));
-  bindArrowKeys(expTabs, (btn) => setActiveCompany(btn.dataset.expTab));
+  expTabs.forEach((btn, i) => {
+    btn.addEventListener("click", () => setActiveCompany(btn.dataset.expTab));
+    btn.addEventListener("keydown", (e) => {
+      const moves = {
+        ArrowRight: (i + 1) % expTabs.length,
+        ArrowLeft: (i - 1 + expTabs.length) % expTabs.length,
+        Home: 0,
+        End: expTabs.length - 1
+      };
+      if (!(e.key in moves)) return;
+      e.preventDefault();
+      const next = expTabs[moves[e.key]];
+      next.focus();
+      setActiveCompany(next.dataset.expTab);
+    });
+  });
 
   addEventListener("resize", () => requestAnimationFrame(updateExpGlider), { passive: true });
   document.fonts?.ready?.then(() => requestAnimationFrame(updateExpGlider));
 
   function syncFromHash() {
     const raw = location.hash.slice(1).toLowerCase();
-    const hash = raw === "certifications" ? "credentials" : raw;
-    if (VALID_TABS.includes(hash)) {
-      setActiveTab(hash);
+    if (VALID_EXP.includes(raw) && raw !== "all") {
+      setActiveCompany(raw);
     } else {
-      setActiveTab("experience");
-      setActiveCompany(VALID_EXP.includes(hash) ? hash : "pln");
+      setActiveCompany("all");
     }
   }
   syncFromHash();
@@ -299,18 +248,19 @@
   // 7. KPI Proof Jump
   let highlightTimer = null;
   function jumpToProof(company) {
-    setActiveTab("experience");
-    setActiveCompany(company);
     const panel = $(`#exp-${company}`);
     if (!panel) return;
+    if (panel.hidden) setActiveCompany(company);
     expPanels.forEach((p) => p.classList.remove("is-highlighted"));
     panel.classList.add("is-highlighted");
     clearTimeout(highlightTimer);
-    highlightTimer = setTimeout(() => panel.classList.remove("is-highlighted"), 1500);
+    highlightTimer = setTimeout(() => panel.classList.remove("is-highlighted"), 1600);
 
-    const headerH = $(".site-header")?.offsetHeight || 68;
-    const barH = workspaceBar && getComputedStyle(workspaceBar).position === "sticky" ? workspaceBar.offsetHeight : 0;
-    scrollTo({ top: Math.max(0, panel.getBoundingClientRect().top + scrollY - headerH - barH - 20), behavior: reducedMotion ? "auto" : "smooth" });
+    const headerH = $(".site-header")?.offsetHeight || 86;
+    scrollTo({
+      top: Math.max(0, panel.getBoundingClientRect().top + scrollY - headerH - 18),
+      behavior: reducedMotion ? "auto" : "smooth"
+    });
   }
 
   $$("[data-kpi-jump]").forEach((card) => {
@@ -452,7 +402,7 @@
     setZoom(false);
     lightbox.hidden = true;
     document.body.style.overflow = "";
-    lbImg.src = "";
+    lbImg.removeAttribute("src");
     lastFocus?.focus();
   }
 
@@ -475,9 +425,9 @@
 
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
-      if (dropdownMenu && !dropdownMenu.hidden) {
-        setDropdown(false);
-        dropdownTrigger?.focus();
+      if (mobileDrawer && !mobileDrawer.hidden) {
+        setMobileMenu(false);
+        mobileMenuBtn?.focus();
       }
       closeLightbox();
     }
