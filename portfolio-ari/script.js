@@ -20,13 +20,13 @@
     root.dataset.theme = theme;
     themeToggle?.setAttribute("aria-pressed", String(isDark));
     if (themeLabel) themeLabel.textContent = isDark ? "Switch to light mode" : "Switch to dark mode";
-    themeMeta?.setAttribute("content", isDark ? "#010722" : "#F3F7FD");
+    themeMeta?.setAttribute("content", isDark ? "#0B1120" : "#F8F7F4");
     if (persist) {
       try { localStorage.setItem("portfolio-theme", theme); } catch {}
     }
   }
 
-  applyTheme(root.dataset.theme || "dark");
+  applyTheme(root.dataset.theme || "light");
   themeToggle?.addEventListener("click", () => applyTheme(root.dataset.theme === "dark" ? "light" : "dark", true));
 
   // 2. Mobile Navigation Drawer
@@ -92,56 +92,7 @@
   addEventListener("resize", updateOnScroll, { passive: true });
   updateOnScroll();
 
-  // 4. Fine-Pointer Effects (Spotlight, 3D Tilt, Magnetic)
-  if (finePointer && !reducedMotion) {
-    const hero = $(".hero");
-    hero?.addEventListener("pointermove", (e) => {
-      const r = hero.getBoundingClientRect();
-      hero.classList.add("has-pointer");
-      hero.style.setProperty("--spot-x", `${(e.clientX - r.left).toFixed(1)}px`);
-      hero.style.setProperty("--spot-y", `${(e.clientY - r.top).toFixed(1)}px`);
-    });
-    hero?.addEventListener("pointerleave", () => hero.classList.remove("has-pointer"));
-
-    const tilt = $("[data-tilt]");
-    tilt?.addEventListener("pointermove", (e) => {
-      const r = tilt.getBoundingClientRect();
-      const px = (e.clientX - r.left) / r.width;
-      const py = (e.clientY - r.top) / r.height;
-      tilt.classList.add("is-tilting");
-      tilt.style.setProperty("--tilt-x", `${((0.5 - py) * 8).toFixed(2)}deg`);
-      tilt.style.setProperty("--tilt-y", `${((px - 0.5) * 8).toFixed(2)}deg`);
-      tilt.style.setProperty("--sheen-x", `${(px * 100).toFixed(1)}%`);
-      tilt.style.setProperty("--sheen-y", `${(py * 100).toFixed(1)}%`);
-    });
-    tilt?.addEventListener("pointerleave", () => {
-      tilt.classList.remove("is-tilting");
-      tilt.style.setProperty("--tilt-x", "0deg");
-      tilt.style.setProperty("--tilt-y", "0deg");
-    });
-
-    $$("[data-magnetic]").forEach((el) => {
-      el.addEventListener("pointermove", (e) => {
-        const r = el.getBoundingClientRect();
-        el.style.setProperty("--mag-x", `${((e.clientX - (r.left + r.width / 2)) * 0.16).toFixed(2)}px`);
-        el.style.setProperty("--mag-y", `${((e.clientY - (r.top + r.height / 2)) * 0.2).toFixed(2)}px`);
-      });
-      el.addEventListener("pointerleave", () => {
-        el.style.setProperty("--mag-x", "0px");
-        el.style.setProperty("--mag-y", "0px");
-      });
-    });
-
-    $$(".spotlight-card").forEach((card) => {
-      card.addEventListener("pointermove", (e) => {
-        const r = card.getBoundingClientRect();
-        card.style.setProperty("--mx", `${(e.clientX - r.left).toFixed(1)}px`);
-        card.style.setProperty("--my", `${(e.clientY - r.top).toFixed(1)}px`);
-      });
-    });
-  }
-
-  // 5. Counters & Scroll Reveal
+  // 4. Counters & Scroll Reveal
   function animateCounter(el) {
     if (el.dataset.counted) return;
     el.dataset.counted = "1";
@@ -432,6 +383,14 @@
       closeLightbox();
     }
     if (!lightbox || lightbox.hidden) return;
+    if (e.key === "Tab") {
+      const focusables = $$("button:not([disabled]), [tabindex]:not([tabindex='-1'])", lightbox);
+      if (!focusables.length) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
     if (e.key === "ArrowLeft") showSlide(activeIdx - 1);
     if (e.key === "ArrowRight") showSlide(activeIdx + 1);
     if (e.key.toLowerCase() === "z") toggleZoom();
