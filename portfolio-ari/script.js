@@ -10,6 +10,32 @@
   const finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
   root.classList.add("js-ready");
 
+  // 0. Initial Page Preloader
+  const preloader = $("#preloader");
+  if (preloader && root.classList.contains("is-loading")) {
+    let dismissed = false;
+    const minWait = new Promise((r) => setTimeout(r, 700));
+    const pageReady = document.readyState === "complete"
+      ? Promise.resolve()
+      : new Promise((r) => addEventListener("load", r, { once: true }));
+    const maxWait = new Promise((r) => setTimeout(r, 1800));
+
+    function dismissPreloader() {
+      if (dismissed) return;
+      dismissed = true;
+      preloader.classList.add("is-leaving");
+      root.classList.remove("is-loading");
+      setTimeout(() => {
+        preloader.hidden = true;
+        preloader.classList.remove("is-leaving");
+      }, 450);
+    }
+
+    Promise.race([Promise.all([minWait, pageReady]), maxWait]).then(dismissPreloader);
+  } else {
+    root.classList.remove("is-loading");
+  }
+
   // 1. Theme Toggle
   const themeToggle = $("#theme-toggle");
   const themeLabel = $(".theme-label", themeToggle || root);

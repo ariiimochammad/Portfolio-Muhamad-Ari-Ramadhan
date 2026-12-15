@@ -20,10 +20,29 @@
     } catch {
       document.documentElement.dataset.theme = "light";
     }
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      document.documentElement.classList.add("is-loading");
+      setTimeout(function () {
+        document.documentElement.classList.remove("is-loading");
+      }, 2400);
+    }
   </script>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader-inner">
+      <div class="preloader-emblem">
+        <svg class="preloader-ring" viewBox="0 0 80 80" fill="none">
+          <circle class="preloader-track" cx="40" cy="40" r="35"/>
+          <circle class="preloader-arc" cx="40" cy="40" r="35"/>
+        </svg>
+        <span class="preloader-monogram">AR</span>
+      </div>
+      <div class="preloader-brand">ariiimochammad</div>
+      <div class="preloader-bar"><span></span></div>
+    </div>
+  </div>
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header" id="top">
