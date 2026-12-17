@@ -20,29 +20,10 @@
     } catch {
       document.documentElement.dataset.theme = "light";
     }
-    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      document.documentElement.classList.add("is-loading");
-      setTimeout(function () {
-        document.documentElement.classList.remove("is-loading");
-      }, 2400);
-    }
   </script>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="preloader" id="preloader" aria-hidden="true">
-    <div class="preloader-inner">
-      <div class="preloader-emblem">
-        <svg class="preloader-ring" viewBox="0 0 80 80" fill="none">
-          <circle class="preloader-track" cx="40" cy="40" r="35"/>
-          <circle class="preloader-arc" cx="40" cy="40" r="35"/>
-        </svg>
-        <span class="preloader-monogram">AR</span>
-      </div>
-      <div class="preloader-brand">ariiimochammad</div>
-      <div class="preloader-bar"><span></span></div>
-    </div>
-  </div>
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header" id="top">
@@ -110,7 +91,7 @@
 
             <h1 class="hero-title hero-stagger" style="--stagger: 1">
               Muhamad Ari<br>
-              <span class="hero-title-accent">Ramadhan</span>
+              Ramadhan
             </h1>
 
             <p class="hero-subtitle hero-stagger" style="--stagger: 2">
@@ -132,29 +113,13 @@
               </a>
 
               <a class="btn btn-secondary" href="https://wa.me/6285178220802" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"/>
                   <path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/>
                 </svg>
                 <span>WhatsApp</span>
               </a>
 
-              <button class="btn btn-secondary" type="button" data-copy="ariiimochammad@gmail.com" data-label="Email" aria-label="Copy Email" title="Copy Email (ariiimochammad@gmail.com)">
-                <svg class="copy-icon-default" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
-                </svg>
-                <svg class="copy-icon-check" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <polyline points="20 6 9 17 4 12"/>
-                </svg>
-                <span class="copy-btn-label">Copy Email</span>
-              </button>
-
-              <a class="btn btn-secondary" href="https://www.linkedin.com/in/ariiimochammad" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/>
-                </svg>
-                <span>LinkedIn</span>
-              </a>
             </div>
           </div>
 
@@ -167,8 +132,8 @@
                 </div>
               </div>
               <figcaption class="portrait-meta">
-                <div class="portrait-meta-row"><span class="meta-label">FOCUS</span><span class="meta-val">HRIS · Recruitment · CX</span></div>
-                <div class="portrait-meta-row"><span class="meta-label">BASE</span><span class="meta-val">Central Jakarta, ID</span></div>
+                <div class="portrait-meta-row"><span class="meta-label">Focus</span><span class="meta-val">HRIS · Recruitment · CX</span></div>
+                <div class="portrait-meta-row"><span class="meta-label">Base</span><span class="meta-val">Central Jakarta, ID</span></div>
               </figcaption>
             </figure>
           </aside>
@@ -176,7 +141,7 @@
 
         <div class="kpi-grid" aria-label="Key performance highlights">
           <article class="kpi-card glass-card reveal-item" data-kpi-jump="pln" tabindex="0" role="button" aria-label="Accuracy: under 2% administrative data discrepancy. Click to inspect PT PLN role">
-            <div class="kpi-top"><span class="kpi-index">ACCURACY</span><span class="kpi-badge">HRIS</span></div>
+            <div class="kpi-top"><span class="kpi-index">Accuracy</span><span class="kpi-badge">HRIS</span></div>
             <div class="kpi-value" data-count-prefix="< " data-count-target="2" data-count-suffix="%">&lt; 2%</div>
             <p class="kpi-label">Administrative Data Discrepancy</p>
             <p class="kpi-meta">Periodic HRIS &amp; spreadsheet audit reporting</p>
@@ -184,7 +149,7 @@
           </article>
 
           <article class="kpi-card glass-card reveal-item" style="--reveal-delay: 70ms" data-kpi-jump="pln" tabindex="0" role="button" aria-label="Efficiency: up to 40% reduction in HR operational time. Click to inspect PT PLN role">
-            <div class="kpi-top"><span class="kpi-index">EFFICIENCY</span><span class="kpi-badge">E-FILING</span></div>
+            <div class="kpi-top"><span class="kpi-index">Efficiency</span><span class="kpi-badge">E-filing</span></div>
             <div class="kpi-value" data-count-prefix="-" data-count-target="40" data-count-suffix="%">-40%</div>
             <p class="kpi-label">HR Operational Time</p>
             <p class="kpi-meta">Centralized e-filing across 100+ personnel</p>
@@ -192,7 +157,7 @@
           </article>
 
           <article class="kpi-card glass-card reveal-item" style="--reveal-delay: 140ms" data-kpi-jump="pln" tabindex="0" role="button" aria-label="Delivery: 98% recruitment and SLA completion. Click to inspect PT PLN role">
-            <div class="kpi-top"><span class="kpi-index">DELIVERY</span><span class="kpi-dot" aria-hidden="true"></span></div>
+            <div class="kpi-top"><span class="kpi-index">Delivery</span><span class="kpi-dot" aria-hidden="true"></span></div>
             <div class="kpi-value" data-count-target="98" data-count-suffix="%">98%</div>
             <p class="kpi-label">Recruitment &amp; SLA Completion</p>
             <p class="kpi-meta">End-to-end hiring, onboarding &amp; offboarding</p>
@@ -200,7 +165,7 @@
           </article>
 
           <article class="kpi-card glass-card reveal-item" style="--reveal-delay: 210ms" data-kpi-jump="telkom" tabindex="0" role="button" aria-label="Service: 92% FCR and 4.8 CSAT. Click to inspect PT Telkom role">
-            <div class="kpi-top"><span class="kpi-index">SERVICE</span><span class="kpi-badge">+20% REV</span></div>
+            <div class="kpi-top"><span class="kpi-index">Service</span><span class="kpi-badge">+20% revenue</span></div>
             <div class="kpi-value"><span data-count-target="92" data-count-suffix="%">92%</span> <span class="kpi-slash">/</span> <span data-count-target="4.8">4.8</span></div>
             <p class="kpi-label">FCR &amp; CSAT (5.0 Scale)</p>
             <p class="kpi-meta">80+ daily complaints &amp; digital upselling</p>
@@ -210,11 +175,11 @@
       </div>
     </section>
 
-    <section class="section section-glow-left" id="experience">
+    <section class="section" id="experience">
       <div class="container">
         <div class="section-head">
           <div class="section-head-main">
-            <span class="section-index">01 // EXPERIENCE</span>
+            <span class="section-index">01 Experience</span>
             <h2>Operational Track Record</h2>
             <p class="section-desc">End-to-end HR operations, enterprise customer care, and public administration deliverables with redacted proof artifacts.</p>
           </div>
@@ -239,9 +204,9 @@
         </div>
 
         <div class="experience-list">
-          <article class="exp-item exp-panel glass-card reveal-item spotlight-card" id="exp-pln" aria-labelledby="exp-heading-pln">
+          <article class="exp-item exp-panel glass-card reveal-item" id="exp-pln" aria-labelledby="exp-heading-pln">
             <div class="exp-meta">
-              <div class="exp-org-badge">ENTERPRISE · ENERGY</div>
+              <div class="exp-org-badge">Enterprise · Energy</div>
               <div class="exp-period">Mar 2025 – Jul 2026</div>
               <div class="exp-type">HR Generalist · Recruitment &amp; HR Administration</div>
               <div class="exp-metric-mini"><span>Key Outcome</span><strong>98% SLA · &lt;2% Discrepancy</strong></div>
@@ -298,9 +263,9 @@
             </div>
           </article>
 
-          <article class="exp-item exp-panel glass-card reveal-item spotlight-card" id="exp-telkom" aria-labelledby="exp-heading-telkom">
+          <article class="exp-item exp-panel glass-card reveal-item" id="exp-telkom" aria-labelledby="exp-heading-telkom">
             <div class="exp-meta">
-              <div class="exp-org-badge">ENTERPRISE · TELECOM</div>
+              <div class="exp-org-badge">Enterprise · Telecom</div>
               <div class="exp-period">Feb 2024 – Feb 2025</div>
               <div class="exp-type">Customer Service · Complaint Handling</div>
               <div class="exp-metric-mini"><span>Key Outcome</span><strong>92% FCR · 4.8/5.0 CSAT</strong></div>
@@ -348,9 +313,9 @@
             </div>
           </article>
 
-          <article class="exp-item exp-panel glass-card reveal-item spotlight-card" id="exp-diskominfo" aria-labelledby="exp-heading-diskominfo">
+          <article class="exp-item exp-panel glass-card reveal-item" id="exp-diskominfo" aria-labelledby="exp-heading-diskominfo">
             <div class="exp-meta">
-              <div class="exp-org-badge">GOVERNMENT · PUBLIC SERVICE</div>
+              <div class="exp-org-badge">Government · Public service</div>
               <div class="exp-period">Jun 2022 – Nov 2022</div>
               <div class="exp-type">Internship · Administration</div>
               <div class="exp-metric-mini"><span>Key Outcome</span><strong>-30% Response · &lt;5% Error</strong></div>
@@ -374,9 +339,9 @@
             </div>
           </article>
 
-          <article class="exp-item exp-panel glass-card reveal-item spotlight-card" id="exp-hima" aria-labelledby="exp-heading-hima">
+          <article class="exp-item exp-panel glass-card reveal-item" id="exp-hima" aria-labelledby="exp-heading-hima">
             <div class="exp-meta">
-              <div class="exp-org-badge">STUDENT ORGANIZATION · HR</div>
+              <div class="exp-org-badge">Student organization · HR</div>
               <div class="exp-period">2020 – 2021</div>
               <div class="exp-type">Organization · Human Resources</div>
               <div class="exp-metric-mini"><span>Key Outcome</span><strong>+25% Board Retention</strong></div>
@@ -403,18 +368,18 @@
       </div>
     </section>
 
-    <section class="section section-glow-right" id="capabilities">
+    <section class="section" id="capabilities">
       <div class="container">
         <div class="section-head">
           <div class="section-head-main">
-            <span class="section-index">02 // CAPABILITIES</span>
+            <span class="section-index">02 Capabilities</span>
             <h2>Core Competencies &amp; Stack</h2>
             <p class="section-desc">Structured HR execution paired with analytics fluency, stakeholder empathy, and academic rigor.</p>
           </div>
         </div>
 
         <div class="bento-grid">
-          <article class="bento-card bento-edu glass-card reveal-item spotlight-card">
+          <article class="bento-card bento-edu glass-card reveal-item">
             <div class="bento-head">
               <h3>Academic Foundation</h3>
               <span class="bento-tag-accent">2019 – 2024</span>
@@ -432,10 +397,10 @@
             </div>
           </article>
 
-          <article class="bento-card bento-hard glass-card reveal-item spotlight-card" style="--reveal-delay: 60ms">
+          <article class="bento-card bento-hard glass-card reveal-item" style="--reveal-delay: 60ms">
             <div class="bento-head">
               <h3>Hard Skills</h3>
-              <span class="bento-tag">HOVER OR CLICK TO MAP</span>
+              <span class="bento-tag">Hover or click to map tools</span>
             </div>
             <ul class="indexed-list interactive-skills" id="hard-skills-list">
               <li data-skill-tools="linkedin,jobstreet,kula,talenta,gcalendar,gmail,gforms,gemini"><span>01</span>Talent Acquisition</li>
@@ -448,10 +413,10 @@
             </ul>
           </article>
 
-          <article class="bento-card bento-tools glass-card reveal-item spotlight-card" style="--reveal-delay: 100ms">
+          <article class="bento-card bento-tools glass-card reveal-item" style="--reveal-delay: 100ms">
             <div class="bento-head">
               <h3>Tools &amp; Platforms</h3>
-              <span class="bento-tag" id="tools-count-tag">18 ACTIVE</span>
+              <span class="bento-tag" id="tools-count-tag">18 in use</span>
             </div>
             <div class="tool-filters" role="group" aria-label="Filter tools by category">
               <button type="button" class="tool-filter-chip is-active" data-tool-filter="all">All</button>
@@ -658,10 +623,10 @@
             </ul>
           </article>
 
-          <article class="bento-card bento-soft glass-card reveal-item spotlight-card" style="--reveal-delay: 140ms">
+          <article class="bento-card bento-soft glass-card reveal-item" style="--reveal-delay: 140ms">
             <div class="bento-head">
               <h3>Soft Skills</h3>
-              <span class="bento-tag">05 TRAITS</span>
+              <span class="bento-tag">5 traits</span>
             </div>
             <ul class="indexed-list">
               <li><span>01</span>Empathetic Communication</li>
@@ -672,10 +637,10 @@
             </ul>
           </article>
 
-          <article class="bento-card bento-lang glass-card reveal-item spotlight-card" style="--reveal-delay: 180ms">
+          <article class="bento-card bento-lang glass-card reveal-item" style="--reveal-delay: 180ms">
             <div class="bento-head">
               <h3>Languages</h3>
-              <span class="bento-tag">02 LANGUAGES</span>
+              <span class="bento-tag">2 languages</span>
             </div>
             <ul class="indexed-list">
               <li><span>01</span>Indonesian: Native</li>
@@ -686,18 +651,18 @@
       </div>
     </section>
 
-    <section class="section section-glow-center" id="credentials">
+    <section class="section" id="credentials">
       <div class="container">
         <div class="section-head">
           <div class="section-head-main">
-            <span class="section-index">03 // CREDENTIALS</span>
+            <span class="section-index">03 Credentials</span>
             <h2>Verified Certifications</h2>
             <p class="section-desc">Credentials in talent acquisition, AI career readiness, and English proficiency (sensitive IDs redacted).</p>
           </div>
         </div>
 
         <div class="certs-grid">
-          <article class="cert-card glass-card reveal-item spotlight-card">
+          <article class="cert-card glass-card reveal-item">
             <button type="button" class="cert-thumb" data-lightbox-src="assets/img/cert-coursera.png" data-lightbox-title="Recruiting, Hiring, and Onboarding Employees — University of Minnesota (Coursera)" data-lightbox-desc="Completed November 2026 · Human Resources: HR for People Managers Specialization.">
               <img src="assets/img/cert-coursera.png" alt="University of Minnesota Coursera Certificate" loading="lazy">
               <span class="cert-inspect" aria-hidden="true">View Credential</span>
@@ -709,7 +674,7 @@
             </div>
           </article>
 
-          <article class="cert-card glass-card reveal-item spotlight-card" style="--reveal-delay: 80ms">
+          <article class="cert-card glass-card reveal-item" style="--reveal-delay: 80ms">
             <button type="button" class="cert-thumb" data-lightbox-src="assets/img/cert-asean.png" data-lightbox-title="AI Career Readiness — ASEAN Foundation" data-lightbox-desc="Completed October 2026 · ASEAN Foundation.">
               <img src="assets/img/cert-asean.png" alt="ASEAN Foundation AI Career Readiness Certificate" loading="lazy">
               <span class="cert-inspect" aria-hidden="true">View Credential</span>
@@ -721,7 +686,7 @@
             </div>
           </article>
 
-          <article class="cert-card glass-card reveal-item spotlight-card" style="--reveal-delay: 160ms">
+          <article class="cert-card glass-card reveal-item" style="--reveal-delay: 160ms">
             <button type="button" class="cert-thumb" data-lightbox-src="assets/img/cert-ielts.png" data-lightbox-desc="IELTS General Training · Overall Band 5.0 (CEFR B1) · IDP Education Ltd · Test Date: Jun 2025 · Candidate ID &amp; DOB redacted." data-lightbox-title="IELTS General Training — Overall Band 5.0 (CEFR B1)">
               <img src="assets/img/cert-ielts.png" alt="IELTS General Training Test Report Form (redacted)" loading="lazy">
               <span class="cert-inspect" aria-hidden="true">View Credential</span>
@@ -738,12 +703,12 @@
 
     <section class="section section-contact" id="contact">
       <div class="container">
-        <div class="contact-banner glass-card reveal-item spotlight-card">
+        <div class="contact-banner glass-card reveal-item">
           <div class="contact-banner-top">
             <div>
-              <span class="section-index">04 // CONNECT</span>
-              <h2>Ready to strengthen your HR &amp; People Operations team.</h2>
-              <p class="contact-desc">Open to HR Operations, Talent Acquisition, People Operations, and Customer Experience roles in Jakarta or hybrid environments.</p>
+              <span class="section-index">04 Contact</span>
+              <h2>Open to HR &amp; People Operations roles</h2>
+              <p class="contact-desc">Looking for HR Operations, Talent Acquisition, People Operations, and Customer Experience roles in Jakarta or hybrid environments.</p>
             </div>
           </div>
 
