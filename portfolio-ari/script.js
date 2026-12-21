@@ -2,7 +2,7 @@
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
 
-  const SECTION_IDS = ["experience", "capabilities", "credentials", "contact"];
+  const SECTION_IDS = ["about", "experience", "capabilities", "credentials", "contact"];
   const VALID_EXP = ["all", "pln", "telkom", "diskominfo", "hima"];
 
   const root = document.documentElement;
@@ -54,8 +54,7 @@
     }
   });
 
-  // 3. Scroll Progress Bar & Active Section Scrollspy
-  const progressEl = $("#scroll-progress");
+  // 3. Active navigation and folder stack
   const navLinks = $$("[data-nav-link]");
   const sections = SECTION_IDS.map((id) => $(`#${id}`)).filter(Boolean);
   let scrollQueued = false;
@@ -64,16 +63,82 @@
     navLinks.forEach((link) => link.classList.toggle("is-active", link.dataset.navLink === id));
   }
 
+  const folderLayers = $$(".folder-layer");
+  const motion = matchMedia("(prefers-reduced-motion: no-preference)");
+
+  // Pin only after the last line is visible, even on a short screen.
+  const sizes = new ResizeObserver(entries => {
+    for (const entry of entries) {
+      entry.target.style.setProperty("--folder-height", entry.borderBoxSize[0].blockSize + "px");
+    }
+    measureStack();
+    requestAnimationFrame(updateOnScroll);
+  });
+  const footer = $(".site-footer");
+  new ResizeObserver(() => {
+    $("#contact").style.setProperty("--footer-height", footer.offsetHeight + "px");
+  }).observe(footer);
+
+  const starts = folderLayers.map((layer, index) => {
+    const start = document.createElement("div");
+    start.setAttribute("aria-hidden", "true");
+    start.style.scrollMarginTop = (index * 22 - 8) + "px";
+    start.className = "folder-start";
+    layer.before(start);
+    layer.style.setProperty("--level", index);
+    sizes.observe(layer);
+    return start;
+  });
+
+  // Clip the content at its sticky heading. The tabs stay visible above it.
+  const pins = folderLayers.map(layer => parseFloat(getComputedStyle($(".folder-trigger", layer)).top));
+  const nativeClip = CSS.supports("animation-timeline: scroll(root)") &&
+    CSS.supports("animation-range: 0px 100px");
+  function measureStack() {
+    if (!nativeClip) return;
+    const ranges = starts.map((start, i) => {
+      const from = start.getBoundingClientRect().top + scrollY - pins[i];
+      const travel = folderLayers[i].getBoundingClientRect().height + pins[i] + 28 - innerHeight;
+      return { from, travel };
+    });
+    ranges.forEach(({ from, travel }, i) => {
+      const layer = folderLayers[i];
+      layer.classList.toggle("scroll-clip", travel > 0 && layer.id !== "contact");
+      layer.style.setProperty("--clip-start", from + "px");
+      layer.style.setProperty("--clip-end", (from + travel) + "px");
+      layer.style.setProperty("--clip-distance", Math.max(0, travel - 1) + "px");
+    });
+  }
+  addEventListener("resize", measureStack);
+  document.fonts.ready.then(measureStack);
+
+  function updateFolders() {
+
+    const bounds = folderLayers.map(layer => layer.getBoundingClientRect());
+    const bands = folderLayers.map(layer => $(".folder-band", layer).getBoundingClientRect());
+
+    folderLayers.forEach((layer, i) => {
+      if (!nativeClip) {
+        const cut = Math.max(0, pins[i] - bounds[i].top - 1) + "px";
+        layer.style.setProperty("--cut", cut);
+      }
+      if (!bounds[i + 1]) return;
+      // A short or collapsed folder can be covered before its body fades.
+      const covered = bands[i + 1].top < bands[i].bottom - 2;
+      layer.classList.toggle("is-covered", covered);
+      const overlap = bounds[i].bottom - bounds[i + 1].top;
+      const t = Math.min(1, Math.max(0, overlap / (innerHeight * 0.55)));
+      const depth = (t * t * (3 - 2 * t)).toFixed(3);
+      if (layer.style.getPropertyValue("--depth") !== depth) {
+        layer.style.setProperty("--depth", depth);
+      }
+    });
+  }
   function updateOnScroll() {
     scrollQueued = false;
-    if (progressEl) {
-      const max = root.scrollHeight - innerHeight;
-      const ratio = max > 4 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
-      progressEl.style.setProperty("--scroll-progress", ratio.toFixed(4));
-    }
 
     const offset = ($(".site-header")?.offsetHeight || 86) + 120;
-    let activeId = "";
+    let activeId = "about";
     for (const sec of sections) {
       if (sec.getBoundingClientRect().top <= offset) activeId = sec.id;
     }
@@ -81,6 +146,7 @@
       activeId = sections[sections.length - 1].id;
     }
     setActiveNav(activeId);
+    updateFolders();
   }
 
   addEventListener("scroll", () => {
@@ -188,17 +254,86 @@
   function syncFromHash() {
     const raw = location.hash.slice(1).toLowerCase();
     if (VALID_EXP.includes(raw) && raw !== "all") {
+      setFolderOpen($(`#experience`), true);
       setActiveCompany(raw);
     } else {
       setActiveCompany("all");
+      if (SECTION_IDS.includes(raw)) {
+        setFolderOpen($(`#${raw}`), true);
+      }
     }
   }
+
+  // 6b. Stacked Folder-Tabs Controller
+
+
+  function setFolderOpen(layer, open) {
+    if (!layer) return;
+    const btn = $(".folder-trigger", layer);
+    const body = $(".folder-body", layer);
+    if (!body || layer.classList.contains("is-open") === open) return;
+    const start = body.getBoundingClientRect().height;
+    body.getAnimations().filter(animation => animation.timeline === document.timeline)
+      .forEach(animation => animation.cancel());
+    body.hidden = false;
+    layer.classList.toggle("is-open", open);
+    btn?.setAttribute("aria-expanded", String(open));
+    if (motion.matches) {
+      const end = open ? body.getBoundingClientRect().height : 0;
+      const folded = { height: "0px", opacity: 0, transform: "translateY(-24px) scale(.96)" };
+      const expanded = { height: (open ? end : start) + "px", opacity: 1, transform: "none" };
+      const frames = open ? [{ ...folded, height: start + "px" }, expanded] : [expanded, folded];
+      const animation = body.animate(frames.map(frame => ({ ...frame, overflow: "clip", transformOrigin: "top" })), {
+        duration: open ? 720 : 520,
+        fill: "forwards",
+        easing: open ? "cubic-bezier(.48,.06,.24,1)" : "cubic-bezier(.55,.05,.62,1)"
+      });
+      animation.onfinish = () => {
+        body.hidden = !layer.classList.contains("is-open");
+        animation.cancel();
+        updateOnScroll();
+      };
+    } else {
+      body.hidden = !open;
+    }
+    if (open) {
+      $$(".reveal-item", layer).forEach(revealEl);
+      if (layer.id === "experience") requestAnimationFrame(updateExpGlider);
+    }
+  }
+
+  folderLayers.forEach((layer) => {
+    const btn = $(".folder-trigger", layer);
+    btn?.addEventListener("click", () => {
+      if (layer.getBoundingClientRect().top < btn.getBoundingClientRect().top - 2) {
+        starts[folderLayers.indexOf(layer)].scrollIntoView();
+        return;
+      }
+      const next = !layer.classList.contains("is-open");
+      setFolderOpen(layer, next);
+      updateOnScroll();
+    });
+  });
+
+  navLinks.forEach((link) => {
+    link.addEventListener("click", event => {
+      const target = $(`#${link.dataset.navLink}`);
+      setFolderOpen(target, true);
+      if (target) {
+        event.preventDefault();
+        history.pushState(null, "", link.hash);
+        starts[folderLayers.indexOf(target)].scrollIntoView();
+      }
+    });
+  });
+
   syncFromHash();
   addEventListener("hashchange", syncFromHash);
 
   // 7. KPI Proof Jump
   let highlightTimer = null;
   function jumpToProof(company) {
+    setFolderOpen($("#experience"), true);
     const panel = $(`#exp-${company}`);
     if (!panel) return;
     if (panel.hidden) setActiveCompany(company);
