@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 960" preserveAspectRatio="none" fill="none" stroke-width="1.3">
+
+  <defs>
+    <path id="line" vector-effect="non-scaling-stroke" d="M490 -120 C440 110 30 40 30 300 C30 460 135 500 95 660 S-55 900 30 1100">
+      <animate attributeName="d" dur="22s" repeatCount="indefinite" values="
+        M490 -120 C440 110 30 40 30 300 C30 460 135 500 95 660 S-55 900 30 1100;
+        M490 -120 C420 110 66 40 44 300 C22 460 100 500 106 660 S-22 900 10 1100;
+        M490 -120 C410 110 80 40 78 300 C76 460 45 500 86 660 S30 900 0 1100;
+        M490 -120 C420 110 66 40 112 300 C158 460 5 500 46 660 S70 900 10 1100;
+        M490 -120 C440 110 30 40 126 300 C222 460 0 500 10 660 S80 900 30 1100;
+        M490 -120 C460 110 -6 40 112 300 C230 460 35 500 -1 660 S47 900 50 1100;
+        M490 -120 C470 110 -20 40 78 300 C176 460 90 500 19 660 S-5 900 60 1100;
+        M490 -120 C460 110 -6 40 44 300 C94 460 130 500 59 660 S-45 900 50 1100;
+        M490 -120 C440 110 30 40 30 300 C30 460 135 500 95 660 S-55 900 30 1100"/>
+    </path>
+    <g id="fan">
+      <use href="#line" transform="translate(-96 -45)"/>
+      <use href="#line" transform="translate(-80 -36)"/>
+      <use href="#line" transform="translate(-64 -27)"/>
+      <use href="#line" transform="translate(-48 -18)"/>
+      <use href="#line" transform="translate(-32 -10)"/>
+      <use href="#line" transform="translate(-16 -4)"/>
+      <use href="#line"/>
+      <use href="#line" transform="translate(16 3)"/>
+      <use href="#line" transform="translate(32 5)"/>
+      <use href="#line" transform="translate(48 6)"/>
+      <use href="#line" transform="translate(64 6)"/>
+      <use href="#line" transform="translate(80 5)"/>
+      <use href="#line" transform="translate(96 3)"/>
+    </g>
+  </defs>
+  <use href="#fan" stroke="#515660"/>
+  <use href="#fan" stroke="#515660" transform="translate(1440 0) scale(-1 1)"/>
+</svg>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 960" preserveAspectRatio="none" fill="none">
+  <defs>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="1.4" fill="#89929f"/>
+    </pattern>
+    <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse">
+      <path d="M0 8 8 0" stroke="#9098a4" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="plane" x2=".8" y2="1">
+      <stop stop-color="#8d99aa" stop-opacity=".4"/>
+      <stop offset="1" stop-color="#8d99aa" stop-opacity="0"/>
+    </linearGradient>
+    <path id="cross" d="M-6 0H6M0-6V6" stroke="#677384" stroke-width="1.5"/>
+  </defs>
+  <path fill="url(#plane)" d="M-40 0H430L-40 470Z"/>
+  <path fill="url(#plane)" d="M-20 64H272L-20 356Z"/>
+  <path fill="url(#dots)" d="M120 48H328V160H120Z"/>
+  <path stroke="#adb5bf" d="M-20 64H384M136 0V352M-20 392 380-8"/>
+  <use href="#cross" x="136" y="64"/>
+  <use href="#cross" x="136" y="236"/>
+  <path fill="url(#hatch)" d="M-10 674 128 536V664L-10 802Z"/>
+  <path fill="url(#plane)" d="M-20 838 174 644V990H-20Z"/>
+  <path stroke="#adb5bf" d="M-10 802 180 612M72 730V980"/>
+  <use href="#cross" x="72" y="730"/>
+  <path fill="url(#hatch)" d="M1220 0H1328L1200 128H1092Z"/>
+  <path fill="url(#plane)" d="M1480 0H1376L1104 272H1480Z"/>
+  <path stroke="#adb5bf" d="M1104 128H1460M1320 32V352"/>
+  <use href="#cross" x="1320" y="128"/>
+  <path fill="url(#plane)" d="M1460 304 1256 508V944H1460Z"/>
+  <path fill="url(#dots)" d="M1304 480H1432V752H1304Z"/>
+  <path fill="url(#plane)" d="M1460 612 1092 980H1460Z"/>
+  <path stroke="#adb5bf" d="M1264 808H1460M1304 512V980M1216 856 1460 612"/>
+  <use href="#cross" x="1304" y="808"/>
+</svg>
