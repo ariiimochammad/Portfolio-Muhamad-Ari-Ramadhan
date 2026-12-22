@@ -2,8 +2,9 @@
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
 
+  $("#year").textContent = new Date().getFullYear();
   const SECTION_IDS = ["about", "experience", "capabilities", "credentials", "contact"];
-  const VALID_EXP = ["all", "pln", "telkom", "diskominfo", "hima"];
+  const VALID_EXP = ["all", "freelance", "pln", "telkom", "diskominfo", "hima"];
 
   const root = document.documentElement;
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -20,7 +21,7 @@
     root.dataset.theme = theme;
     themeToggle?.setAttribute("aria-pressed", String(isDark));
     if (themeLabel) themeLabel.textContent = isDark ? "Switch to light mode" : "Switch to dark mode";
-    themeMeta?.setAttribute("content", isDark ? "#0B1120" : "#F8F7F4");
+    themeMeta?.setAttribute("content", isDark ? "#0B1120" : "#FFFFFF");
     if (persist) {
       try { localStorage.setItem("portfolio-theme", theme); } catch {}
     }
@@ -220,8 +221,7 @@
     expTabs.forEach((btn) => {
       const active = btn.dataset.expTab === target;
       btn.classList.toggle("is-active", active);
-      btn.setAttribute("aria-selected", String(active));
-      btn.tabIndex = active ? 0 : -1;
+      btn.setAttribute("aria-pressed", String(active));
     });
     expPanels.forEach((panel) => {
       const show = target === "all" || panel.id === `exp-${target}`;
@@ -322,6 +322,7 @@
       if (target) {
         event.preventDefault();
         history.pushState(null, "", link.hash);
+        $(".folder-trigger", target).focus({ preventScroll: true });
         starts[folderLayers.indexOf(target)].scrollIntoView();
       }
     });
@@ -337,12 +338,14 @@
     const panel = $(`#exp-${company}`);
     if (!panel) return;
     if (panel.hidden) setActiveCompany(company);
+    panel.tabIndex = -1;
+    panel.focus({ preventScroll: true });
     expPanels.forEach((p) => p.classList.remove("is-highlighted"));
     panel.classList.add("is-highlighted");
     clearTimeout(highlightTimer);
     highlightTimer = setTimeout(() => panel.classList.remove("is-highlighted"), 1600);
 
-    const headerH = $(".site-header")?.offsetHeight || 86;
+    const headerH = pins[1] + $("#experience .folder-trigger").offsetHeight;
     scrollTo({
       top: Math.max(0, panel.getBoundingClientRect().top + scrollY - headerH - 18),
       behavior: reducedMotion ? "auto" : "smooth"
@@ -431,20 +434,34 @@
 
     btn.addEventListener("click", async () => {
       const text = btn.dataset.copy;
+      let copied = false;
       try {
         await navigator.clipboard.writeText(text);
+        copied = true;
       } catch {
         const ta = Object.assign(document.createElement("textarea"), { value: text });
         ta.style.cssText = "position:fixed;opacity:0";
         document.body.append(ta);
-        ta.select();
-        document.execCommand("copy");
-        ta.remove();
+        try {
+          ta.select();
+          copied = document.execCommand("copy");
+        } catch {
+          copied = false;
+        } finally {
+          ta.remove();
+          btn.focus({ preventScroll: true });
+        }
+      }
+      clearTimeout(resetTimer);
+      if (!copied) {
+        btn.classList.remove("is-copied");
+        if (labelEl) labelEl.textContent = initialText;
+        showToast("Couldn't copy. Select the email address and copy it manually.");
+        return;
       }
       showToast(`${btn.dataset.label || "Text"} copied: ${text}`);
       btn.classList.add("is-copied");
       if (labelEl) labelEl.textContent = "Copied!";
-      clearTimeout(resetTimer);
       resetTimer = setTimeout(() => {
         btn.classList.remove("is-copied");
         if (labelEl && initialText) labelEl.textContent = initialText;
